@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": 1440,
+    "year_controls": 117,
+    "selection": true,
+    "monthly_detail": true,
+    "partial_year": true,
+    "comparison": true,
+    "no_page_overflow": true,
+    "js_errors": []
+  },
+  {
+    "viewport": 390,
+    "year_controls": 117,
+    "selection": true,
+    "monthly_detail": true,
+    "partial_year": true,
+    "comparison": true,
+    "no_page_overflow": true,
+    "js_errors": []
+  },
+  {
+    "viewport": 320,
+    "year_controls": 117,
+    "selection": true,
+    "monthly_detail": true,
+    "partial_year": true,
+    "comparison": true,
+    "no_page_overflow": true,
+    "js_errors": []
+  }
+]

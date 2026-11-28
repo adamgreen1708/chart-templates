@@ -1,0 +1,28 @@
+name: Sunshine source reconciliation
+on:
+  push:
+    branches: [sunshine-gallery-002-review]
+    paths:
+      - 'archive/projects/2026-11-sunshine/validate_official.py'
+      - '.github/workflows/sunshine-source-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/sunshine-gallery-002-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare complete Met Office source against frozen CSV
+        run: python3 archive/projects/2026-11-sunshine/validate_official.py
+      - name: Preserve report even when validation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunshine-official-reconciliation
+          path: |
+            archive/projects/2026-11-sunshine/official_reconciliation.json
+            archive/projects/2026-11-sunshine/official_snapshot.txt
+          if-no-files-found: error
