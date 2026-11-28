@@ -15,7 +15,7 @@ After Interwoven, I wanted to make another piece of data art. This time, rather 
 
 We had a large historical dataset, but a conventional heatmap wasn't quite what I had in mind. Could we create something that looked intriguing from across a gallery, yet made sense when you stood closer?
 
-<figure class="gallery-inline"><img src="{{ '/assets/gallery/sunshine/gallery.jpg' | relative_url }}" width="1600" height="900" alt="Sunshine displayed in a simulated charcoal gallery."><figcaption>The artwork in its virtual gallery.</figcaption></figure>
+<figure class="gallery-inline"><img src="{{ '/assets/gallery/sunshine/gallery.jpg' | relative_url }}" width="1600" height="900" alt="Sunshine displayed in the shared white-wall gallery with timber flooring and track lighting."><figcaption>The artwork in its virtual gallery.</figcaption></figure>
 
 ## The challenge
 

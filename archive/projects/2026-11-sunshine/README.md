@@ -21,7 +21,11 @@ python "$P/render_walkthrough.py" "$P/artwork.png"
 ```
 Requires Pillow, NumPy, SciPy, OpenCV and FFmpeg/ffprobe. The original render CI used Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and opencv-python-headless 4.13.0.92. Encoder versions can produce different MP4 bytes. Re-encoding is not a reason to overwrite an approved release without visual and technical QA.
 
-The film is 600 frames, 30fps, 1600×900, silent H.264, continuous periodic Hermite camera motion. No identical consecutive source frames; loop position and velocity match. The gallery is procedural charcoal, inspired by Interwoven rather than its exact backdrop.
+The film is 600 frames, 30fps, 1600×900, silent H.264, continuous periodic Hermite camera motion. No identical consecutive source frames; loop position and velocity match. The initial release used a procedural charcoal gallery. The white-gallery revision uses the original Interwoven backdrop (white walls, timber floor, bench and track lights), adapting the mounting area to Sunshine's taller canvas without modifying its artwork pixels. The continuous 20-second camera path is adapted to the new mount.
 
 ## Explorer and site
 The approved V3 explorer uses the exact artwork as navigation, reconstructing detailed geometry with browser glass effects. See mobile_v3_qa.json and explorer_qa.json for local desktop and simulated mobile tests. Native iPhone review by the user approved the revised controls. The gallery and both editorial articles are in the PR; final hosted-site verification follows publication. Temporary branch-only render and source workflows have been removed to avoid interfering with the normal publishing workflow.
+
+## Shared gallery environment revision
+
+`render_white_gallery.py` reads the approved release artwork and the checksum-verified Interwoven backdrop, and generates the replacement cover and 20-second film. Run `python archive/projects/2026-11-sunshine/render_white_gallery.py` from the repository root. The artwork is not overwritten. The revision was verified in Actions run 46195160657; the current ASSETS.sha256 and walkthrough_qa.json identify the revised media. The earlier dark-gallery renderer is retained for provenance. No data, explorer or editorial narrative changes were made; image alternative text was updated to match the new setting. Temporary branch-only workflow removed before publication.

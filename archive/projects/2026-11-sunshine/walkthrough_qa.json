@@ -1,6 +1,8 @@
 {
   "artwork_sha256": "0ea07fb524b57c2fbf32c5cb25cdda10b2e125988cd26ccab873edea99fdac75",
-  "video_sha256": "be3e5fa20eab6a0b2ea4830d6192cf035a2e1b0e7d0b8b3799a86fb43972c37e",
+  "backdrop_sha256": "39536b721e7e4843a3681f93933cf7f57c29ce9c0be7c15da284aa1090e4d690",
+  "video_sha256": "80a8da17d78b4aef8aa5f76a17c5fc69d75533503915bce0b680c95289bd6ac2",
+  "gallery_sha256": "cceb236fd3080620a41cbb40e3e11bde1bb16a4695f5dc384e7c32c696f29e88",
   "probe": {
     "programs": [],
     "stream_groups": [],
@@ -20,5 +22,5 @@
   "identical_adjacent_source_frames": 0,
   "periodic_position_and_velocity": true,
   "exact_artwork_pixels": true,
-  "gallery": "Procedural charcoal gallery inspired by Interwoven; not its exact backdrop."
+  "gallery": "Original Interwoven gallery backdrop; mount adapted to Sunshine aspect ratio. White walls, timber floor, bench and track lights retained."
 }
