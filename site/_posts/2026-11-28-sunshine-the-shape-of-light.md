@@ -13,7 +13,7 @@ tags: [sunshine, weather, east-anglia, data-art, gallery, interactive, data-visu
 published: true
 ---
 
-<figure class="story-chart gallery-inline"><img src="{{ '/assets/gallery/sunshine/gallery.jpg' | relative_url }}" width="1600" height="900" alt="Sunshine on a dark gallery wall."></figure>
+<figure class="story-chart gallery-inline"><img src="{{ '/assets/gallery/sunshine/gallery.jpg' | relative_url }}" width="1600" height="900" alt="Sunshine on a white gallery wall with timber flooring and overhead lights."></figure>
 
 What does a year of sunshine look like?
 
