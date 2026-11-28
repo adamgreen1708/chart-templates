@@ -1,10 +1,10 @@
-name: Sunshine gallery review render
+name: Sunshine Exhibit 004 release review render
 on:
   push:
     branches: [sunshine-gallery-002-review]
     paths:
-      - 'archive/projects/2026-11-sunshine/transfer/**'
       - '.github/workflows/sunshine-gallery-review.yml'
+      - 'archive/projects/2026-11-sunshine/renumber_artwork.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,48 +29,36 @@ jobs:
           python -m pip install numpy==2.3.5 scipy==1.17.0 opencv-python-headless==4.13.0.92 Pillow
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Recover exact approved master
+      - name: Verify original V20 and patch only 632 numbering pixels
         run: |
-          test "$(find "$PROJECT/transfer" -name 'part-*.bin' | wc -l)" -eq 12
-          cat "$PROJECT"/transfer/part-*.bin > "$PROJECT/artwork.png"
-          (cd "$PROJECT" && sha256sum -c APPROVED_INPUTS.sha256)
-          test "$(git hash-object "$PROJECT/artwork.png")" = "7e223eec3d76994115cbf0f7b273bf00b5ff7b88"
-      - name: Render continuous 20-second gallery film
+          sha256sum -c "$PROJECT/V20_ASSETS.sha256"
+          python "$PROJECT/renumber_artwork.py" "$MEDIA/artwork.png" "$PROJECT/artwork.png"
+      - name: Render corrected 20-second film
         run: python "$PROJECT/render_walkthrough.py" "$PROJECT/artwork.png"
-      - name: Verify and stage media
+      - name: Verify and stage revised media
         run: |
-          mkdir -p "$MEDIA"
           cp "$PROJECT"/artwork.png "$PROJECT"/gallery.jpg "$PROJECT"/walkthrough.mp4 "$MEDIA/"
-          python - <<'PY'
-          from PIL import Image
-          from pathlib import Path
-          p=Path('site/assets/gallery/sunshine')
-          with Image.open(p/'artwork.png') as im:
-              assert im.size==(7200,4000)
-              im.verify()
-          with Image.open(p/'gallery.jpg') as im:
-              assert im.size==(1600,900)
-              im.verify()
-          PY
           sha256sum "$MEDIA/artwork.png" "$MEDIA/gallery.jpg" "$MEDIA/walkthrough.mp4" > "$PROJECT/CI_ASSETS.sha256"
-          sha256sum -c "$PROJECT/CI_ASSETS.sha256"
+          cp "$PROJECT/CI_ASSETS.sha256" "$PROJECT/ASSETS.sha256"
+          sha256sum -c "$PROJECT/ASSETS.sha256"
+          python scripts/validate_gallery_assets.py
       - name: Preserve review artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: sunshine-verified-review-media
+          name: sunshine-exhibit-004-verified-media
           path: |
             site/assets/gallery/sunshine/
+            archive/projects/2026-11-sunshine/renumber_qa.json
             archive/projects/2026-11-sunshine/walkthrough_qa.json
             archive/projects/2026-11-sunshine/walkthrough_contact.jpg
-            archive/projects/2026-11-sunshine/CI_ASSETS.sha256
+            archive/projects/2026-11-sunshine/ASSETS.sha256
           if-no-files-found: error
-      - name: Commit verified media on review branch only
+      - name: Commit verified assets only to review branch
         run: |
           test "$GITHUB_REF_NAME" = sunshine-gallery-002-review
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$MEDIA" "$PROJECT/CI_ASSETS.sha256" "$PROJECT/walkthrough_qa.json" "$PROJECT/walkthrough_contact.jpg"
-          git rm -r "$PROJECT/transfer"
+          git add "$MEDIA" "$PROJECT/ASSETS.sha256" "$PROJECT/CI_ASSETS.sha256" "$PROJECT/renumber_qa.json" "$PROJECT/walkthrough_qa.json" "$PROJECT/walkthrough_contact.jpg"
           git diff --cached --quiet && exit 0
-          git commit -m "Render and verify Sunshine V20 gallery media"
+          git commit -m "Render verified Sunshine Exhibit 004 release artwork and film"
           git push origin HEAD:sunshine-gallery-002-review

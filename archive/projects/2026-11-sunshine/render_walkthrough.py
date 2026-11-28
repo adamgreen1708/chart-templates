@@ -4,9 +4,11 @@ import numpy as np,cv2
 from scipy.interpolate import CubicHermiteSpline
 P=Path(__file__).resolve().parent
 artpath=Path(sys.argv[1]) if len(sys.argv)>1 else P/'artwork.png'
-expected='5e6f88823fa0a6b1b7334c3aab5a858e22df33030d59d19099cd54957677d971'
+revision=json.loads((P/'renumber_qa.json').read_text())
+expected=revision['release_sha256']
 assert hashlib.sha256(artpath.read_bytes()).hexdigest()==expected,'Approved artwork differs'
 art=cv2.imread(str(artpath));assert art.shape==(4000,7200,3)
+assert hashlib.sha256(cv2.cvtColor(art,cv2.COLOR_BGR2RGB).tobytes()).hexdigest()=='8dbafb41cc8903c612f301de8b660ea50d40f619e80a428fa4e9f31dedfced6c'
 cv2.setNumThreads(2)
 WW,HH=10240,6400; X,Y=1520,650
 # Charcoal gallery with soft warm light pools and polished concrete floor.
@@ -30,7 +32,7 @@ cv2.rectangle(scene,(X-18,Y-18),(X+7218,Y+4018),(10,11,13),-1)
 scene[Y:Y+4000,X:X+7200]=art
 assert np.array_equal(scene[Y:Y+4000,X:X+7200],art)
 cv2.rectangle(scene,(8950,2200),(9650,2540),(51,50,47),-1)
-for i,s in enumerate(['SUNSHINE','EXHIBIT 002','EAST ANGLIA / 1910-2026']):cv2.putText(scene,s,(9000,2280+i*80),cv2.FONT_HERSHEY_SIMPLEX,1.2 if i==0 else .8,(180,185,190),2,cv2.LINE_AA)
+for i,s in enumerate(['SUNSHINE','EXHIBIT 004','EAST ANGLIA / 1910-2026']):cv2.putText(scene,s,(9000,2280+i*80),cv2.FONT_HERSHEY_SIMPLEX,1.2 if i==0 else .8,(180,185,190),2,cv2.LINE_AA)
 cv2.ellipse(scene,(5120,6050),(1450,120),0,0,360,(19,19,20),-1)
 for px in (3970,6170):cv2.rectangle(scene,(px,5660),(px+105,6150),(13,13,14),-1)
 cv2.fillConvexPoly(scene,np.array([[3800,5630],[6440,5630],[6650,5830],[3590,5830]],np.int32),(48,43,40));cv2.rectangle(scene,(3590,5830),(6650,5920),(18,18,19),-1)
