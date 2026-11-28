@@ -1,0 +1,15 @@
+{
+  "original_sha256": "5e6f88823fa0a6b1b7334c3aab5a858e22df33030d59d19099cd54957677d971",
+  "release_sha256": "0ea07fb524b57c2fbf32c5cb25cdda10b2e125988cd26ccab873edea99fdac75",
+  "release_rgb_sha256": "8dbafb41cc8903c612f301de8b660ea50d40f619e80a428fa4e9f31dedfced6c",
+  "changed_pixels": 632,
+  "outside_label_pixels_changed": 0,
+  "label_changes": [
+    "EXHIBIT 002 \u2192 EXHIBIT 004",
+    "GALLERY 002 \u2192 GALLERY 004"
+  ],
+  "dimensions": [
+    7200,
+    4000
+  ]
+}

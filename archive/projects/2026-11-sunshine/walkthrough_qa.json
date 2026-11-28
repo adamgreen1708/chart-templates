@@ -1,0 +1,24 @@
+{
+  "artwork_sha256": "0ea07fb524b57c2fbf32c5cb25cdda10b2e125988cd26ccab873edea99fdac75",
+  "video_sha256": "be3e5fa20eab6a0b2ea4830d6192cf035a2e1b0e7d0b8b3799a86fb43972c37e",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "600"
+      }
+    ],
+    "format": {
+      "duration": "20.000000"
+    }
+  },
+  "identical_adjacent_source_frames": 0,
+  "periodic_position_and_velocity": true,
+  "exact_artwork_pixels": true,
+  "gallery": "Procedural charcoal gallery inspired by Interwoven; not its exact backdrop."
+}
