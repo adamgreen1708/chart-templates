@@ -1,13 +1,27 @@
-# Sunshine — V20 gallery production (REVIEW ONLY)
+# Sunshine — Exhibit 004 (publication review)
 
-The approved V20 artwork is 7200 × 4000, with 1,402 months from January 1910 through October 2026. Twelve decade columns, 116 complete annual signatures and one open partial-year signature. Reference: 1991–2020 monthly climate normals. All 1,402 months independently matched the official Met Office series updated 1 November 2026; Aug–Oct 2026 remain subject to revision. See official_reconciliation_verified.json. See sunshine_v20_validation.json. Do not publish or merge until source reconciliation, catalogue numbering and visual/browser QA are complete. The artwork says Exhibit 002, which clashes with the existing gallery index (002 and 003 already in use). Do not renumber the approved artwork silently.
+## Data and design
+The approved visual design V20 uses 1,402 months from January 1910 through October 2026. Twelve decade columns; 116 complete annual signatures and one open partial-year signature. Reference: fixed 1991–2020 monthly normals. All 1,402 observations independently matched the official Met Office regional series updated 1 November 2026 (see official_reconciliation_verified.json and source reconciliation run 46190868286). Recent observations remain subject to revision. Annual totals sum published monthly hours.
 
-## Exact media handoff
-The locally approved artwork was transferred in twelve ordered raw binary parts, reassembled in GitHub Actions, and verified against APPROVED_INPUTS.sha256. The exact master is now present at site/assets/gallery/sunshine/artwork.png. Temporary parts were removed. Do not substitute an AI reconstruction or change approved pixels. Expected original PNG Git blob: 7e223eec3d76994115cbf0f7b273bf00b5ff7b88. RGB SHA-256: 791518115ae0cc90be575a8d43f975c4a221912f818f9c40d46d570d6534fc94.
+User approved the visual design, 20-second camera brief, interactive V3 including mobile controls, and both articles (with the title-change paragraph removed). No publication before final approval.
 
-The archived V18 renderer, original working CSV and lossless XOR patch provide an independent recovery route for V20. The patch was derived from the exact V18 and approved V20 pixels, not new data. V18 PNG SHA-256: 65f62e511278b4882c727a7c35d6609c7710b6ad189e6cdde0efefa3ac3a7b26. Use original PNG bytes from the assembled parts as the release artwork. Never replace it with a recovery render unless exact identity has been verified.
+## Approved media and exact label-only revision
+The original V20 artwork is preserved as artwork_v20_approved.png (SHA-256 5e6f88823fa0a6b1b7334c3aab5a858e22df33030d59d19099cd54957677d971; original Git blob 7e223eec3d76994115cbf0f7b273bf00b5ff7b88). This is the exact approved original, transferred in verified binary parts and assembled in GitHub Actions run 46188895073. The V18 renderer and lossless XOR patch remain an independent recovery route for its pixels.
 
-## Film
-render_walkthrough.py uses the exact approved PNG and a procedural charcoal gallery inspired by Interwoven. It checks the source artwork SHA, pastes exact pixels before camera transformation, uses a continuous periodic Hermite camera path, and exports 600 frames at 30 fps, 1600×900, silent H.264 MP4. No duplicated adjacent source frames. Local reference film checksum 716df258880275757b1b35e4b4c1692bcde1b63bf3e495470bf7f00ca13d2006; a GitHub re-encode may differ in bytes due to encoder version. Keep both local and CI manifests separate. Approve the GitHub film visually before release.
+The final catalogue number is 004. renumber_artwork.py applies the archived sparse patch to change exactly 632 pixels across the two numbering labels. Zero pixels outside these label regions changed. It checks the original file hash and the approved revised RGB hash. The release PNG and gallery film were generated in GitHub Actions run 46193872415. The latter also corrects the simulated gallery wall plaque. The actual camera path, data marks and composition are unchanged.
 
-One-time branch-specific workflow verifies input checksums, assembles PNG, renders and probes video, uploads all QA assets as an Actions artifact and commits only verified media to this review branch. No main changes or Pages deployment. The workflow must be removed before merge. Interactive edition approved by the user for design; gallery page, Behind the Build and editorial story added as draft PR content. Catalogue pages propose Exhibit 004; embedded artwork and video still say 002 pending approval of a label-only revision. ASSETS.sha256 records the current review media for build verification, not final release approval. Final visual film and hosted-site QA remain pending.
+Release files: site/assets/gallery/sunshine/{artwork.png,gallery.jpg,walkthrough.mp4}. ASSETS.sha256 is the release manifest checked by the existing site build; CI_ASSETS.sha256 records the same verified media. V20_ASSETS.sha256 is a historical manifest for the original 002 media, not the release paths' current checksums. APPROVED_INPUTS.sha256, local_walkthrough_qa.json and sunshine_v20_validation.json preserve earlier provenance. See renumber_qa.json and walkthrough_qa.json for final render evidence.
+
+## Reproduce the media
+From repository root:
+```sh
+P=archive/projects/2026-11-sunshine
+python "$P/renumber_artwork.py" "$P/artwork_v20_approved.png" "$P/artwork.png"
+python "$P/render_walkthrough.py" "$P/artwork.png"
+```
+Requires Pillow, NumPy, SciPy, OpenCV and FFmpeg/ffprobe. The original render CI used Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and opencv-python-headless 4.13.0.92. Encoder versions can produce different MP4 bytes. Re-encoding is not a reason to overwrite an approved release without visual and technical QA.
+
+The film is 600 frames, 30fps, 1600×900, silent H.264, continuous periodic Hermite camera motion. No identical consecutive source frames; loop position and velocity match. The gallery is procedural charcoal, inspired by Interwoven rather than its exact backdrop.
+
+## Explorer and site
+The approved V3 explorer uses the exact artwork as navigation, reconstructing detailed geometry with browser glass effects. See mobile_v3_qa.json and explorer_qa.json for local desktop and simulated mobile tests. Native iPhone review by the user approved the revised controls. The gallery and both editorial articles are in the PR; final hosted-site verification follows publication. Temporary branch-only render and source workflows have been removed to avoid interfering with the normal publishing workflow.
