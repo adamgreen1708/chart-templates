@@ -1,0 +1,71 @@
+{
+  "status": "conditional: data structure and selected external values passed; complete source reconciliation and GitHub QA outstanding",
+  "months": 1402,
+  "complete_years": 116,
+  "partial_year": 2026,
+  "last_month": "2026-10-01",
+  "reference_period": "1991\u20132020",
+  "monthly_normal_hours": [
+    59.17,
+    79.95,
+    119.05,
+    171.39,
+    203.86,
+    195.98,
+    206.71,
+    195.45,
+    149.93,
+    111.03,
+    69.44,
+    54.6
+  ],
+  "annual_normal_sum_rounded_months": 1616.56,
+  "official_annual_normal": 1616.55,
+  "top_six_complete_years": [
+    [
+      2025,
+      1939.2
+    ],
+    [
+      2022,
+      1921.8
+    ],
+    [
+      2003,
+      1871.5
+    ],
+    [
+      1959,
+      1822.9
+    ],
+    [
+      1990,
+      1820.9
+    ],
+    [
+      1995,
+      1817.6
+    ]
+  ],
+  "source_checks": {
+    "historical_series": "https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Sunshine/date/East_Anglia.txt",
+    "snapshot": "2026-08-03",
+    "selected_years_checked_against_visible_source": [
+      1910,
+      2024,
+      2025,
+      2026
+    ],
+    "late_months_separate_official_releases": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "2025_annual_monthly_sum": 1939.2,
+    "2025_official_published_annual": 1939.1,
+    "rounding_note": "Artwork uses sums of published monthly hours, which may differ slightly from published annual totals. 2025 differs by 0.1h.",
+    "full_bulk_download": "blocked by environment DNS; no complete independently parsed snapshot"
+  },
+  "artwork_sha256": "5e6f88823fa0a6b1b7334c3aab5a858e22df33030d59d19099cd54957677d971",
+  "csv_sha256": "68bb00f8f7e37f0737d2d14884a9689b61292b3011809dfc9fde27171c99dc21"
+}
