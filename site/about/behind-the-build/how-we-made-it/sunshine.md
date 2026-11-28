@@ -25,8 +25,6 @@ January and July are not directly comparable in that way. We wanted to show how 
 
 The answer was a fixed, season-matched reference: the 1991–2020 climatological normal. Every January is compared with the same January normal, every February with the same February normal, and so on.
 
-The title changed, too. We started with Daylight, but the Met Office measures sunshine duration, not the length of the day.
-
 ## Finding the form
 
 The spirals gradually became circles. Each complete year has twelve monthly glass spheres, a fixed annual reference circle, an actual annual circle and two rings marking the extremes of its monthly relative sunshine.
