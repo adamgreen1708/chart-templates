@@ -1,0 +1,15 @@
+{
+  "url": "https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Sunshine/date/East_Anglia.txt",
+  "expected_months": 1402,
+  "mismatches": [],
+  "missing_months": [],
+  "status": "full_match",
+  "source_sha256": "458fddd433a5dac18849bb54de1f78900a4274e9cbfc06c41f22466778b73bd7",
+  "source_updated": "Last updated 01-Nov-2026 10:56",
+  "compared_months": 1402,
+  "additional_source_months": [],
+  "complete_historical_match": true,
+  "verification_run": "https://github.com/adamgreen1708/chart-templates/actions/runs/46190868286",
+  "artifact_id": 15280704399,
+  "archive_note": "Report values copied from verified GitHub job log; exact downloaded source and generated report preserved in Actions artifact."
+}
