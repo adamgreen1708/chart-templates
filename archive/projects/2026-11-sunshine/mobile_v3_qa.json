@@ -1,0 +1,50 @@
+[
+  {
+    "viewport": 1440,
+    "year_selector_px": 534,
+    "year_count": 117,
+    "selection": true,
+    "compare": true,
+    "partial": true,
+    "artwork_zoom": true,
+    "monthly_selection": true,
+    "no_page_overflow": true,
+    "errors": []
+  },
+  {
+    "viewport": 414,
+    "year_selector_px": 282,
+    "year_count": 117,
+    "selection": true,
+    "compare": true,
+    "partial": true,
+    "artwork_zoom": true,
+    "monthly_selection": true,
+    "no_page_overflow": true,
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "year_selector_px": 258,
+    "year_count": 117,
+    "selection": true,
+    "compare": true,
+    "partial": true,
+    "artwork_zoom": true,
+    "monthly_selection": true,
+    "no_page_overflow": true,
+    "errors": []
+  },
+  {
+    "viewport": 320,
+    "year_selector_px": 188,
+    "year_count": 117,
+    "selection": true,
+    "compare": true,
+    "partial": true,
+    "artwork_zoom": true,
+    "monthly_selection": true,
+    "no_page_overflow": true,
+    "errors": []
+  }
+]
