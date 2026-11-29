@@ -1,63 +1,56 @@
 {
-  "report_date": "2026-11-27",
+  "report_date": "2026-11-28",
   "visits": 16,
-  "prior_7d_avg": "20.29",
-  "pct_vs_prior_7d": "-21.1",
-  "top_page_path": "/gallery/creatures-of-the-grid",
-  "top_page_title": "Creatures of the Grid \u00b7 coffeetableviz",
-  "top_page_visits": 1,
+  "prior_7d_avg": "18.29",
+  "pct_vs_prior_7d": "-12.5",
+  "top_page_path": "/",
+  "top_page_title": "coffeetableviz",
+  "top_page_visits": 3,
   "top_referrer": "Direct / unknown",
   "top_referrer_visits": 2,
   "observation": "Traffic stayed fairly close to its recent rhythm.",
-  "generated_at_utc": "2026-11-28T16:51:48+00:00",
+  "generated_at_utc": "2026-11-29T16:56:50+00:00",
   "top_pages": [
     {
-      "path_id": 128453292,
-      "path": "/gallery/creatures-of-the-grid",
-      "title": "Creatures of the Grid \u00b7 coffeetableviz",
-      "display": "Creatures of the Grid",
-      "count": 1
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
+      "count": 3
     },
     {
-      "path_id": 128384257,
-      "path": "/about/behind-the-build/how-we-work/finding-the-story",
-      "title": "Finding the story \u00b7 coffeetableviz",
-      "display": "Finding the story",
-      "count": 1
+      "path_id": 129108590,
+      "path": "/stories/sunshine-the-shape-of-light",
+      "title": "Sunshine: The shape of light \u00b7 coffeetableviz",
+      "display": "Sunshine: The shape of light",
+      "count": 2
     },
     {
-      "path_id": 128382319,
-      "path": "/about/behind-the-build/how-we-work/chart-recipe",
-      "title": "The recipe for a chart \u00b7 coffeetableviz",
-      "display": "The recipe for a chart",
-      "count": 1
+      "path_id": 129091467,
+      "path": "/gallery/sunshine",
+      "title": "Sunshine \u00b7 coffeetableviz",
+      "display": "Sunshine",
+      "count": 2
     },
     {
-      "path_id": 128378160,
-      "path": "/about/behind-the-build/how-we-work/keeping-ai-honest",
-      "title": "Keeping AI honest \u00b7 coffeetableviz",
-      "display": "Keeping AI honest",
-      "count": 1
+      "path_id": 128782103,
+      "path": "/about/behind-the-build/how-we-work/python",
+      "title": "Python \u2014 Making sense of the numbers \u00b7 coffeetableviz",
+      "display": "Python \u2014 Making sense of the numbers",
+      "count": 2
     },
     {
-      "path_id": 127819350,
-      "path": "/about/behind-the-build/how-we-work/visual-identity",
-      "title": "Building a visual identity \u00b7 coffeetableviz",
-      "display": "Building a visual identity",
-      "count": 1
+      "path_id": 127149103,
+      "path": "/gallery",
+      "title": "The Gallery \u00b7 coffeetableviz",
+      "display": "The Gallery",
+      "count": 2
     },
     {
-      "path_id": 127814207,
-      "path": "/about/behind-the-build/how-we-work/drawing-with-code",
-      "title": "Drawing with code \u2014 When numbers become pictures \u00b7 coffeetableviz",
-      "display": "Drawing with code \u2014 When numbers become pictures",
-      "count": 1
-    },
-    {
-      "path_id": 127757546,
-      "path": "/about/behind-the-build/how-we-work/from-conversation-to-creation",
-      "title": "From conversation to creation \u00b7 coffeetableviz",
-      "display": "From conversation to creation",
+      "path_id": 128510555,
+      "path": "/gallery/variations-on-a-theme",
+      "title": "Variations on a Theme \u00b7 coffeetableviz",
+      "display": "Variations on a Theme",
       "count": 1
     },
     {
@@ -68,52 +61,10 @@
       "count": 1
     },
     {
-      "path_id": 127149103,
-      "path": "/gallery",
-      "title": "The Gallery \u00b7 coffeetableviz",
-      "display": "The Gallery",
-      "count": 1
-    },
-    {
-      "path_id": 127148997,
-      "path": "/stories/interwoven-when-data-becomes-art",
-      "title": "Interwoven: When data becomes art \u00b7 coffeetableviz",
-      "display": "Interwoven: When data becomes art",
-      "count": 1
-    },
-    {
-      "path_id": 125182068,
-      "path": "/resources/dot-studio",
-      "title": "The Dot Studio \u00b7 coffeetableviz",
-      "display": "The Dot Studio",
-      "count": 1
-    },
-    {
-      "path_id": 124906841,
-      "path": "/resources/epl-2026-27-unfolded",
-      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
-      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
-      "count": 1
-    },
-    {
-      "path_id": 120302704,
-      "path": "/resources/pixel-universe",
-      "title": "Pixel Universe \u2014 heroes, villains and 256 tiny squares \u00b7 coffeetableviz",
-      "display": "Pixel Universe \u2014 heroes, villains and 256 tiny squares",
-      "count": 1
-    },
-    {
-      "path_id": 114647371,
-      "path": "/resources/pixel-art-gallery",
-      "title": "The Tiny Pixel Zoo \u00b7 coffeetableviz",
-      "display": "The Tiny Pixel Zoo",
-      "count": 1
-    },
-    {
-      "path_id": 109453481,
-      "path": "/resources",
-      "title": "Resources \u00b7 coffeetableviz",
-      "display": "Resources",
+      "path_id": 109446444,
+      "path": "/data-lens",
+      "title": "Data Lens \u00b7 coffeetableviz",
+      "display": "Data Lens",
       "count": 1
     },
     {
@@ -121,6 +72,13 @@
       "path": "/about",
       "title": "About \u00b7 coffeetableviz",
       "display": "About",
+      "count": 1
+    },
+    {
+      "path_id": 109446267,
+      "path": "/archive",
+      "title": "Archive \u00b7 coffeetableviz",
+      "display": "Archive",
       "count": 1
     }
   ],
@@ -130,6 +88,12 @@
       "name": "Direct / unknown",
       "count": 2,
       "ref_scheme": "o"
+    },
+    {
+      "id": "www.linkedin.com",
+      "name": "www.linkedin.com",
+      "count": 1,
+      "ref_scheme": "h"
     }
   ]
 }
