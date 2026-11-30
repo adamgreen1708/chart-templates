@@ -1,10 +1,11 @@
 name: Daily EPL 2026-27 verified results refresh
 on:
   schedule:
-    # Check every day at 08:30 Europe/London (07:30 UTC in BST; 08:30 UTC in GMT).
-    # Both UTC schedules fire; the DST-safe gate below skips the non-matching one.
-    - cron: '30 7 * * *'
-    - cron: '30 8 * * *'
+    # Three opportunities daily: 08:17, 12:17, 20:17 Europe/London.
+    # Off-peak minute and independent fallback slots mitigate delayed/dropped GitHub cron events.
+    # Both UTC variants fire; the DST gate skips the non-matching variant.
+    - cron: '17 7,11,19 * * *'
+    - cron: '17 8,12,20 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -30,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - name: Gate schedule to daily 08:30 Europe/London (DST-safe)
+      - name: Gate UK primary and fallback refreshes (DST-safe)
         id: uk_clock
         shell: bash
         env:
@@ -43,7 +44,7 @@ jobs:
           from zoneinfo import ZoneInfo
           uk=datetime.now(ZoneInfo('Europe/London'))
           # GitHub cron may run late, so match the scheduled cron to UK DST.
-          expected='30 7 * * *' if uk.utcoffset()==timedelta(hours=1) else '30 8 * * *'
+          expected='17 7,11,19 * * *' if uk.utcoffset()==timedelta(hours=1) else '17 8,12,20 * * *'
           received=os.environ.get('EVENT_SCHEDULE','')
           allowed=os.environ['EVENT_NAME']!='schedule' or received==expected
           print('proceed='+('true' if allowed else 'false'))
