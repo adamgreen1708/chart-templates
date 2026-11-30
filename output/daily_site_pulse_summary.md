@@ -1,9 +1,9 @@
-# Coffeetableviz Daily Pulse — 28 November 2026
+# Coffeetableviz Daily Pulse — 29 November 2026
 
-- **Visits:** 16
-- **7-day context:** 12% below prior 7-day daily average (18.3)
-- **Top pages:** Home (3), Sunshine: The shape of light (2), Sunshine (2)
-- **Top referrer:** Direct / unknown — 2 visits
-- **Observation:** Traffic stayed fairly close to its recent rhythm.
+- **Visits:** 4
+- **7-day context:** 80% below prior 7-day daily average (20.0)
+- **Top pages:** Sunshine (1), The Dot Studio (1), Premier League 2026–27 — the season unfolded (1)
+- **Top referrer:** Direct / unknown — 1 visits
+- **Observation:** A noticeably quieter day than the seven-day baseline.
 
 Latest image: `output/daily_site_pulse.png`

@@ -1,84 +1,42 @@
 {
-  "report_date": "2026-11-28",
-  "visits": 16,
-  "prior_7d_avg": "18.29",
-  "pct_vs_prior_7d": "-12.5",
-  "top_page_path": "/",
-  "top_page_title": "coffeetableviz",
-  "top_page_visits": 3,
+  "report_date": "2026-11-29",
+  "visits": 4,
+  "prior_7d_avg": "20.00",
+  "pct_vs_prior_7d": "-80.0",
+  "top_page_path": "/gallery/sunshine",
+  "top_page_title": "Sunshine \u00b7 coffeetableviz",
+  "top_page_visits": 1,
   "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 2,
-  "observation": "Traffic stayed fairly close to its recent rhythm.",
-  "generated_at_utc": "2026-11-29T16:56:50+00:00",
+  "top_referrer_visits": 1,
+  "observation": "A noticeably quieter day than the seven-day baseline.",
+  "generated_at_utc": "2026-11-30T00:04:59+00:00",
   "top_pages": [
-    {
-      "path_id": 109451764,
-      "path": "/",
-      "title": "coffeetableviz",
-      "display": "Home",
-      "count": 3
-    },
-    {
-      "path_id": 129108590,
-      "path": "/stories/sunshine-the-shape-of-light",
-      "title": "Sunshine: The shape of light \u00b7 coffeetableviz",
-      "display": "Sunshine: The shape of light",
-      "count": 2
-    },
     {
       "path_id": 129091467,
       "path": "/gallery/sunshine",
       "title": "Sunshine \u00b7 coffeetableviz",
       "display": "Sunshine",
-      "count": 2
-    },
-    {
-      "path_id": 128782103,
-      "path": "/about/behind-the-build/how-we-work/python",
-      "title": "Python \u2014 Making sense of the numbers \u00b7 coffeetableviz",
-      "display": "Python \u2014 Making sense of the numbers",
-      "count": 2
-    },
-    {
-      "path_id": 127149103,
-      "path": "/gallery",
-      "title": "The Gallery \u00b7 coffeetableviz",
-      "display": "The Gallery",
-      "count": 2
-    },
-    {
-      "path_id": 128510555,
-      "path": "/gallery/variations-on-a-theme",
-      "title": "Variations on a Theme \u00b7 coffeetableviz",
-      "display": "Variations on a Theme",
       "count": 1
     },
     {
-      "path_id": 127149123,
-      "path": "/gallery/interwoven",
-      "title": "Interwoven \u2014 Form and Flow \u00b7 coffeetableviz",
-      "display": "Interwoven \u2014 Form and Flow",
+      "path_id": 125182068,
+      "path": "/resources/dot-studio",
+      "title": "The Dot Studio \u00b7 coffeetableviz",
+      "display": "The Dot Studio",
       "count": 1
     },
     {
-      "path_id": 109446444,
-      "path": "/data-lens",
-      "title": "Data Lens \u00b7 coffeetableviz",
-      "display": "Data Lens",
+      "path_id": 124906841,
+      "path": "/resources/epl-2026-27-unfolded",
+      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
+      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
       "count": 1
     },
     {
-      "path_id": 109446434,
-      "path": "/about",
-      "title": "About \u00b7 coffeetableviz",
-      "display": "About",
-      "count": 1
-    },
-    {
-      "path_id": 109446267,
-      "path": "/archive",
-      "title": "Archive \u00b7 coffeetableviz",
-      "display": "Archive",
+      "path_id": 109453481,
+      "path": "/resources",
+      "title": "Resources \u00b7 coffeetableviz",
+      "display": "Resources",
       "count": 1
     }
   ],
@@ -86,7 +44,7 @@
     {
       "id": null,
       "name": "Direct / unknown",
-      "count": 2,
+      "count": 1,
       "ref_scheme": "o"
     },
     {
