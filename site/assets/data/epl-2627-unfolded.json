@@ -2,10 +2,10 @@
   "meta": {
     "season": "2026–27",
     "scope": "English Premier League",
-    "matchCount": 120,
+    "matchCount": 121,
     "teamCount": 20,
     "firstDate": "2026-08-21",
-    "lastDate": "2026-11-29",
+    "lastDate": "2026-12-01",
     "complete": false,
     "x_definition": "Each club's nth completed league match, not a shared fixture week",
     "source": "https://www.football-data.org/",
@@ -1756,6 +1756,150 @@
       "rank": 13
     },
     {
+      "name": "Coventry",
+      "played": 13,
+      "points": 15,
+      "gd": -9,
+      "gf": 15,
+      "ga": 24,
+      "w": 5,
+      "d": 0,
+      "l": 8,
+      "games": [
+        {
+          "number": 1,
+          "date": "2026-08-21",
+          "opponent": "Arsenal",
+          "venue": "A",
+          "gf": 0,
+          "ga": 3,
+          "result": "L",
+          "points": 0
+        },
+        {
+          "number": 2,
+          "date": "2026-08-29",
+          "opponent": "Hull",
+          "venue": "H",
+          "gf": 0,
+          "ga": 1,
+          "result": "L",
+          "points": 0
+        },
+        {
+          "number": 3,
+          "date": "2026-09-05",
+          "opponent": "Man City",
+          "venue": "A",
+          "gf": 0,
+          "ga": 1,
+          "result": "L",
+          "points": 0
+        },
+        {
+          "number": 4,
+          "date": "2026-09-13",
+          "opponent": "Brighton",
+          "venue": "H",
+          "gf": 0,
+          "ga": 5,
+          "result": "L",
+          "points": 0
+        },
+        {
+          "number": 5,
+          "date": "2026-09-19",
+          "opponent": "Nott'm Forest",
+          "venue": "A",
+          "gf": 1,
+          "ga": 0,
+          "result": "W",
+          "points": 3
+        },
+        {
+          "number": 6,
+          "date": "2026-10-12",
+          "opponent": "Newcastle",
+          "venue": "H",
+          "gf": 4,
+          "ga": 1,
+          "result": "W",
+          "points": 6
+        },
+        {
+          "number": 7,
+          "date": "2026-10-19",
+          "opponent": "Tottenham",
+          "venue": "A",
+          "gf": 1,
+          "ga": 3,
+          "result": "L",
+          "points": 6
+        },
+        {
+          "number": 8,
+          "date": "2026-10-24",
+          "opponent": "Fulham",
+          "venue": "H",
+          "gf": 0,
+          "ga": 1,
+          "result": "L",
+          "points": 6
+        },
+        {
+          "number": 9,
+          "date": "2026-10-31",
+          "opponent": "Sunderland",
+          "venue": "H",
+          "gf": 3,
+          "ga": 1,
+          "result": "W",
+          "points": 9
+        },
+        {
+          "number": 10,
+          "date": "2026-11-06",
+          "opponent": "Everton",
+          "venue": "A",
+          "gf": 1,
+          "ga": 3,
+          "result": "L",
+          "points": 9
+        },
+        {
+          "number": 11,
+          "date": "2026-11-21",
+          "opponent": "Crystal Palace",
+          "venue": "H",
+          "gf": 3,
+          "ga": 2,
+          "result": "W",
+          "points": 12
+        },
+        {
+          "number": 12,
+          "date": "2026-11-28",
+          "opponent": "Leeds",
+          "venue": "A",
+          "gf": 0,
+          "ga": 3,
+          "result": "L",
+          "points": 12
+        },
+        {
+          "number": 13,
+          "date": "2026-12-01",
+          "opponent": "Ipswich",
+          "venue": "H",
+          "gf": 2,
+          "ga": 0,
+          "result": "W",
+          "points": 15
+        }
+      ],
+      "rank": 14
+    },
+    {
       "name": "Nott'm Forest",
       "played": 12,
       "points": 12,
@@ -1887,18 +2031,18 @@
           "points": 12
         }
       ],
-      "rank": 14
+      "rank": 15
     },
     {
       "name": "Ipswich",
-      "played": 12,
+      "played": 13,
       "points": 12,
-      "gd": -7,
+      "gd": -9,
       "gf": 17,
-      "ga": 24,
+      "ga": 26,
       "w": 3,
       "d": 3,
-      "l": 6,
+      "l": 7,
       "games": [
         {
           "number": 1,
@@ -2019,138 +2163,14 @@
           "ga": 2,
           "result": "D",
           "points": 12
-        }
-      ],
-      "rank": 15
-    },
-    {
-      "name": "Coventry",
-      "played": 12,
-      "points": 12,
-      "gd": -11,
-      "gf": 13,
-      "ga": 24,
-      "w": 4,
-      "d": 0,
-      "l": 8,
-      "games": [
+        },
         {
-          "number": 1,
-          "date": "2026-08-21",
-          "opponent": "Arsenal",
+          "number": 13,
+          "date": "2026-12-01",
+          "opponent": "Coventry",
           "venue": "A",
           "gf": 0,
-          "ga": 3,
-          "result": "L",
-          "points": 0
-        },
-        {
-          "number": 2,
-          "date": "2026-08-29",
-          "opponent": "Hull",
-          "venue": "H",
-          "gf": 0,
-          "ga": 1,
-          "result": "L",
-          "points": 0
-        },
-        {
-          "number": 3,
-          "date": "2026-09-05",
-          "opponent": "Man City",
-          "venue": "A",
-          "gf": 0,
-          "ga": 1,
-          "result": "L",
-          "points": 0
-        },
-        {
-          "number": 4,
-          "date": "2026-09-13",
-          "opponent": "Brighton",
-          "venue": "H",
-          "gf": 0,
-          "ga": 5,
-          "result": "L",
-          "points": 0
-        },
-        {
-          "number": 5,
-          "date": "2026-09-19",
-          "opponent": "Nott'm Forest",
-          "venue": "A",
-          "gf": 1,
-          "ga": 0,
-          "result": "W",
-          "points": 3
-        },
-        {
-          "number": 6,
-          "date": "2026-10-12",
-          "opponent": "Newcastle",
-          "venue": "H",
-          "gf": 4,
-          "ga": 1,
-          "result": "W",
-          "points": 6
-        },
-        {
-          "number": 7,
-          "date": "2026-10-19",
-          "opponent": "Tottenham",
-          "venue": "A",
-          "gf": 1,
-          "ga": 3,
-          "result": "L",
-          "points": 6
-        },
-        {
-          "number": 8,
-          "date": "2026-10-24",
-          "opponent": "Fulham",
-          "venue": "H",
-          "gf": 0,
-          "ga": 1,
-          "result": "L",
-          "points": 6
-        },
-        {
-          "number": 9,
-          "date": "2026-10-31",
-          "opponent": "Sunderland",
-          "venue": "H",
-          "gf": 3,
-          "ga": 1,
-          "result": "W",
-          "points": 9
-        },
-        {
-          "number": 10,
-          "date": "2026-11-06",
-          "opponent": "Everton",
-          "venue": "A",
-          "gf": 1,
-          "ga": 3,
-          "result": "L",
-          "points": 9
-        },
-        {
-          "number": 11,
-          "date": "2026-11-21",
-          "opponent": "Crystal Palace",
-          "venue": "H",
-          "gf": 3,
           "ga": 2,
-          "result": "W",
-          "points": 12
-        },
-        {
-          "number": 12,
-          "date": "2026-11-28",
-          "opponent": "Leeds",
-          "venue": "A",
-          "gf": 0,
-          "ga": 3,
           "result": "L",
           "points": 12
         }
