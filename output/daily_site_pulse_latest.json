@@ -1,56 +1,28 @@
 {
-  "report_date": "2026-12-01",
-  "visits": 12,
-  "prior_7d_avg": "18.29",
-  "pct_vs_prior_7d": "-34.4",
-  "top_page_path": "/gallery/variations-on-a-theme",
-  "top_page_title": "Variations on a Theme \u00b7 coffeetableviz",
+  "report_date": "2026-12-02",
+  "visits": 6,
+  "prior_7d_avg": "17.71",
+  "pct_vs_prior_7d": "-66.1",
+  "top_page_path": "/",
+  "top_page_title": "coffeetableviz",
   "top_page_visits": 2,
-  "top_referrer": "www.linkedin.com",
+  "top_referrer": "Direct / unknown",
   "top_referrer_visits": 1,
-  "observation": "Traffic stayed fairly close to its recent rhythm.",
-  "generated_at_utc": "2026-12-02T05:46:33+00:00",
+  "observation": "A noticeably quieter day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-03T10:13:56+00:00",
   "top_pages": [
     {
-      "path_id": 128510555,
-      "path": "/gallery/variations-on-a-theme",
-      "title": "Variations on a Theme \u00b7 coffeetableviz",
-      "display": "Variations on a Theme",
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
       "count": 2
-    },
-    {
-      "path_id": 129091467,
-      "path": "/gallery/sunshine",
-      "title": "Sunshine \u00b7 coffeetableviz",
-      "display": "Sunshine",
-      "count": 1
-    },
-    {
-      "path_id": 128453292,
-      "path": "/gallery/creatures-of-the-grid",
-      "title": "Creatures of the Grid \u00b7 coffeetableviz",
-      "display": "Creatures of the Grid",
-      "count": 1
-    },
-    {
-      "path_id": 127149123,
-      "path": "/gallery/interwoven",
-      "title": "Interwoven \u2014 Form and Flow \u00b7 coffeetableviz",
-      "display": "Interwoven \u2014 Form and Flow",
-      "count": 1
     },
     {
       "path_id": 127149103,
       "path": "/gallery",
       "title": "The Gallery \u00b7 coffeetableviz",
       "display": "The Gallery",
-      "count": 1
-    },
-    {
-      "path_id": 125182068,
-      "path": "/resources/dot-studio",
-      "title": "The Dot Studio \u00b7 coffeetableviz",
-      "display": "The Dot Studio",
       "count": 1
     },
     {
@@ -61,13 +33,6 @@
       "count": 1
     },
     {
-      "path_id": 117597360,
-      "path": "/resources/truchet-tile-studio",
-      "title": "Truchet Tile Studio \u00b7 coffeetableviz",
-      "display": "Truchet Tile Studio",
-      "count": 1
-    },
-    {
       "path_id": 109453481,
       "path": "/resources",
       "title": "Resources \u00b7 coffeetableviz",
@@ -75,24 +40,23 @@
       "count": 1
     },
     {
-      "path_id": 109451764,
-      "path": "/",
-      "title": "coffeetableviz",
-      "display": "Home",
-      "count": 1
-    },
-    {
-      "path_id": 109446267,
-      "path": "/archive",
-      "title": "Archive \u00b7 coffeetableviz",
-      "display": "Archive",
+      "path_id": 109446434,
+      "path": "/about",
+      "title": "About \u00b7 coffeetableviz",
+      "display": "About",
       "count": 1
     }
   ],
   "top_referrers": [
     {
-      "id": "www.linkedin.com",
-      "name": "www.linkedin.com",
+      "id": null,
+      "name": "Direct / unknown",
+      "count": 1,
+      "ref_scheme": "o"
+    },
+    {
+      "id": "www.facebook.com",
+      "name": "www.facebook.com",
       "count": 1,
       "ref_scheme": "h"
     }
