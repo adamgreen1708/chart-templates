@@ -1,7 +1,7 @@
 {
-  "report_date": "2026-12-04",
+  "report_date": "2026-12-05",
   "visits": 0,
-  "prior_7d_avg": "8.43",
+  "prior_7d_avg": "6.14",
   "pct_vs_prior_7d": "-100.0",
   "top_page_path": "(none)",
   "top_page_title": "No page visits",
@@ -9,7 +9,7 @@
   "top_referrer": "No referrer recorded",
   "top_referrer_visits": 0,
   "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-05T17:12:26+00:00",
+  "generated_at_utc": "2026-12-06T17:05:26+00:00",
   "top_pages": [],
   "top_referrers": []
 }
