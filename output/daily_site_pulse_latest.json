@@ -1,15 +1,65 @@
 {
-  "report_date": "2026-12-05",
-  "visits": 0,
-  "prior_7d_avg": "6.14",
-  "pct_vs_prior_7d": "-100.0",
-  "top_page_path": "(none)",
-  "top_page_title": "No page visits",
-  "top_page_visits": 0,
-  "top_referrer": "No referrer recorded",
-  "top_referrer_visits": 0,
-  "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-06T17:05:26+00:00",
-  "top_pages": [],
-  "top_referrers": []
+  "report_date": "2026-12-06",
+  "visits": 8,
+  "prior_7d_avg": "3.86",
+  "pct_vs_prior_7d": "107.4",
+  "top_page_path": "/gallery",
+  "top_page_title": "The Gallery \u00b7 coffeetableviz",
+  "top_page_visits": 2,
+  "top_referrer": "Direct / unknown",
+  "top_referrer_visits": 1,
+  "observation": "A noticeably busier day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-07T00:10:45+00:00",
+  "top_pages": [
+    {
+      "path_id": 127149103,
+      "path": "/gallery",
+      "title": "The Gallery \u00b7 coffeetableviz",
+      "display": "The Gallery",
+      "count": 2
+    },
+    {
+      "path_id": 124906841,
+      "path": "/resources/epl-2026-27-unfolded",
+      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
+      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
+      "count": 2
+    },
+    {
+      "path_id": 128510555,
+      "path": "/gallery/variations-on-a-theme",
+      "title": "Variations on a Theme \u00b7 coffeetableviz",
+      "display": "Variations on a Theme",
+      "count": 1
+    },
+    {
+      "path_id": 114429315,
+      "path": "/resources/8x8-pixel-art-builder",
+      "title": "8\u00d78 Pixel Art Builder \u00b7 coffeetableviz",
+      "display": "8\u00d78 Pixel Art Builder",
+      "count": 1
+    },
+    {
+      "path_id": 109453481,
+      "path": "/resources",
+      "title": "Resources \u00b7 coffeetableviz",
+      "display": "Resources",
+      "count": 1
+    },
+    {
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
+      "count": 1
+    }
+  ],
+  "top_referrers": [
+    {
+      "id": null,
+      "name": "Direct / unknown",
+      "count": 1,
+      "ref_scheme": "o"
+    }
+  ]
 }
