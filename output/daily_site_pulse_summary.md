@@ -1,9 +1,9 @@
-# Coffeetableviz Daily Pulse — 7 December 2026
+# Coffeetableviz Daily Pulse — 8 December 2026
 
-- **Visits:** 4
-- **7-day context:** 10% below prior 7-day daily average (4.4)
-- **Top pages:** Interwoven — From football data to a virtual art gallery (1), The Gallery (1), Premier League 2026–27 — the season unfolded (1)
-- **Top referrer:** Direct / unknown — 1 visits
-- **Observation:** Traffic stayed fairly close to its recent rhythm.
+- **Visits:** 0
+- **7-day context:** 100% below prior 7-day daily average (4.4)
+- **Top pages:** No page visits
+- **Top referrer:** No referrer recorded — 0 visits
+- **Observation:** A noticeably quieter day than the seven-day baseline.
 
 Latest image: `output/daily_site_pulse.png`

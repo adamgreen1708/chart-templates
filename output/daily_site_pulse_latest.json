@@ -1,51 +1,15 @@
 {
-  "report_date": "2026-12-07",
-  "visits": 4,
+  "report_date": "2026-12-08",
+  "visits": 0,
   "prior_7d_avg": "4.43",
-  "pct_vs_prior_7d": "-9.7",
-  "top_page_path": "/about/behind-the-build/how-we-made-it/interwoven",
-  "top_page_title": "Interwoven \u2014 From football data to a virtual art gallery \u00b7 coffeetableviz",
-  "top_page_visits": 1,
-  "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 1,
-  "observation": "Traffic stayed fairly close to its recent rhythm.",
-  "generated_at_utc": "2026-12-08T20:23:03+00:00",
-  "top_pages": [
-    {
-      "path_id": 133144386,
-      "path": "/about/behind-the-build/how-we-made-it/interwoven",
-      "title": "Interwoven \u2014 From football data to a virtual art gallery \u00b7 coffeetableviz",
-      "display": "Interwoven \u2014 From football data to a virtual art gallery",
-      "count": 1
-    },
-    {
-      "path_id": 127149103,
-      "path": "/gallery",
-      "title": "The Gallery \u00b7 coffeetableviz",
-      "display": "The Gallery",
-      "count": 1
-    },
-    {
-      "path_id": 124906841,
-      "path": "/resources/epl-2026-27-unfolded",
-      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
-      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
-      "count": 1
-    },
-    {
-      "path_id": 109453481,
-      "path": "/resources",
-      "title": "Resources \u00b7 coffeetableviz",
-      "display": "Resources",
-      "count": 1
-    }
-  ],
-  "top_referrers": [
-    {
-      "id": null,
-      "name": "Direct / unknown",
-      "count": 1,
-      "ref_scheme": "o"
-    }
-  ]
+  "pct_vs_prior_7d": "-100.0",
+  "top_page_path": "(none)",
+  "top_page_title": "No page visits",
+  "top_page_visits": 0,
+  "top_referrer": "No referrer recorded",
+  "top_referrer_visits": 0,
+  "observation": "A noticeably quieter day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-09T03:41:11+00:00",
+  "top_pages": [],
+  "top_referrers": []
 }
