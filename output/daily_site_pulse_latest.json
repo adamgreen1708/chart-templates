@@ -1,15 +1,23 @@
 {
-  "report_date": "2026-12-08",
-  "visits": 0,
-  "prior_7d_avg": "4.43",
-  "pct_vs_prior_7d": "-100.0",
-  "top_page_path": "(none)",
-  "top_page_title": "No page visits",
-  "top_page_visits": 0,
+  "report_date": "2026-12-09",
+  "visits": 1,
+  "prior_7d_avg": "2.71",
+  "pct_vs_prior_7d": "-63.2",
+  "top_page_path": "/resources/epl-2026-27-unfolded",
+  "top_page_title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
+  "top_page_visits": 1,
   "top_referrer": "No referrer recorded",
   "top_referrer_visits": 0,
-  "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-09T23:26:49+00:00",
-  "top_pages": [],
+  "observation": "Premier League 2026\u201327 \u2014 the season unfolded reached every recorded visitor.",
+  "generated_at_utc": "2026-12-10T07:35:31+00:00",
+  "top_pages": [
+    {
+      "path_id": 124906841,
+      "path": "/resources/epl-2026-27-unfolded",
+      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
+      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
+      "count": 1
+    }
+  ],
   "top_referrers": []
 }
