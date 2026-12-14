@@ -1,15 +1,30 @@
 {
-  "report_date": "2026-12-12",
-  "visits": 0,
+  "report_date": "2026-12-13",
+  "visits": 1,
   "prior_7d_avg": "1.86",
-  "pct_vs_prior_7d": "-100.0",
-  "top_page_path": "(none)",
-  "top_page_title": "No page visits",
-  "top_page_visits": 0,
-  "top_referrer": "No referrer recorded",
-  "top_referrer_visits": 0,
-  "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-13T23:45:39+00:00",
-  "top_pages": [],
-  "top_referrers": []
+  "pct_vs_prior_7d": "-46.2",
+  "top_page_path": "/",
+  "top_page_title": "coffeetableviz",
+  "top_page_visits": 1,
+  "top_referrer": "Direct / unknown",
+  "top_referrer_visits": 1,
+  "observation": "Home reached every recorded visitor.",
+  "generated_at_utc": "2026-12-14T07:47:43+00:00",
+  "top_pages": [
+    {
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
+      "count": 1
+    }
+  ],
+  "top_referrers": [
+    {
+      "id": null,
+      "name": "Direct / unknown",
+      "count": 1,
+      "ref_scheme": "o"
+    }
+  ]
 }
