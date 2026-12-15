@@ -1,16 +1,23 @@
 {
-  "report_date": "2026-12-13",
-  "visits": 1,
-  "prior_7d_avg": "1.86",
-  "pct_vs_prior_7d": "-46.2",
-  "top_page_path": "/",
-  "top_page_title": "coffeetableviz",
+  "report_date": "2026-12-14",
+  "visits": 2,
+  "prior_7d_avg": "0.86",
+  "pct_vs_prior_7d": "133.3",
+  "top_page_path": "/series/blockbuster-quote/2026-09-24-the-incredibles",
+  "top_page_title": "The Incredibles \u00b7 coffeetableviz",
   "top_page_visits": 1,
   "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 1,
-  "observation": "Home reached every recorded visitor.",
-  "generated_at_utc": "2026-12-14T07:47:43+00:00",
+  "top_referrer_visits": 2,
+  "observation": "The Incredibles led the day, reaching 1 of 2 recorded visitors.",
+  "generated_at_utc": "2026-12-15T05:02:18+00:00",
   "top_pages": [
+    {
+      "path_id": 135970174,
+      "path": "/series/blockbuster-quote/2026-09-24-the-incredibles",
+      "title": "The Incredibles \u00b7 coffeetableviz",
+      "display": "The Incredibles",
+      "count": 1
+    },
     {
       "path_id": 109451764,
       "path": "/",
@@ -23,7 +30,7 @@
     {
       "id": null,
       "name": "Direct / unknown",
-      "count": 1,
+      "count": 2,
       "ref_scheme": "o"
     }
   ]
