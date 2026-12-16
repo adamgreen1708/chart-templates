@@ -1,28 +1,35 @@
 {
-  "report_date": "2026-12-14",
-  "visits": 2,
-  "prior_7d_avg": "0.86",
-  "pct_vs_prior_7d": "133.3",
-  "top_page_path": "/series/blockbuster-quote/2026-09-24-the-incredibles",
-  "top_page_title": "The Incredibles \u00b7 coffeetableviz",
+  "report_date": "2026-12-15",
+  "visits": 3,
+  "prior_7d_avg": "0.57",
+  "pct_vs_prior_7d": "425.0",
+  "top_page_path": "/series/blockbuster-quote/2026-10-21-star-wars",
+  "top_page_title": "Star Wars \u00b7 coffeetableviz",
   "top_page_visits": 1,
   "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 2,
-  "observation": "The Incredibles led the day, reaching 1 of 2 recorded visitors.",
-  "generated_at_utc": "2026-12-15T05:02:18+00:00",
+  "top_referrer_visits": 3,
+  "observation": "A noticeably busier day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-16T03:43:45+00:00",
   "top_pages": [
     {
-      "path_id": 135970174,
-      "path": "/series/blockbuster-quote/2026-09-24-the-incredibles",
-      "title": "The Incredibles \u00b7 coffeetableviz",
-      "display": "The Incredibles",
+      "path_id": 124279475,
+      "path": "/series/blockbuster-quote/2026-10-21-star-wars",
+      "title": "Star Wars \u00b7 coffeetableviz",
+      "display": "Star Wars",
       "count": 1
     },
     {
-      "path_id": 109451764,
-      "path": "/",
-      "title": "coffeetableviz",
-      "display": "Home",
+      "path_id": 114407601,
+      "path": "/series/blockbuster-quote/2026-10-23-deadpool",
+      "title": "Deadpool \u00b7 coffeetableviz",
+      "display": "Deadpool",
+      "count": 1
+    },
+    {
+      "path_id": 109454582,
+      "path": "/series/blockbuster-quote/2026-09-21-ghostbusters",
+      "title": "Ghostbusters \u00b7 coffeetableviz",
+      "display": "Ghostbusters",
       "count": 1
     }
   ],
@@ -30,7 +37,7 @@
     {
       "id": null,
       "name": "Direct / unknown",
-      "count": 2,
+      "count": 3,
       "ref_scheme": "o"
     }
   ]
