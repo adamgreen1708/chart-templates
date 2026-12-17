@@ -1,44 +1,15 @@
 {
-  "report_date": "2026-12-15",
-  "visits": 3,
-  "prior_7d_avg": "0.57",
-  "pct_vs_prior_7d": "425.0",
-  "top_page_path": "/series/blockbuster-quote/2026-10-21-star-wars",
-  "top_page_title": "Star Wars \u00b7 coffeetableviz",
-  "top_page_visits": 1,
-  "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 3,
-  "observation": "A noticeably busier day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-16T18:55:54+00:00",
-  "top_pages": [
-    {
-      "path_id": 124279475,
-      "path": "/series/blockbuster-quote/2026-10-21-star-wars",
-      "title": "Star Wars \u00b7 coffeetableviz",
-      "display": "Star Wars",
-      "count": 1
-    },
-    {
-      "path_id": 114407601,
-      "path": "/series/blockbuster-quote/2026-10-23-deadpool",
-      "title": "Deadpool \u00b7 coffeetableviz",
-      "display": "Deadpool",
-      "count": 1
-    },
-    {
-      "path_id": 109454582,
-      "path": "/series/blockbuster-quote/2026-09-21-ghostbusters",
-      "title": "Ghostbusters \u00b7 coffeetableviz",
-      "display": "Ghostbusters",
-      "count": 1
-    }
-  ],
-  "top_referrers": [
-    {
-      "id": null,
-      "name": "Direct / unknown",
-      "count": 3,
-      "ref_scheme": "o"
-    }
-  ]
+  "report_date": "2026-12-16",
+  "visits": 0,
+  "prior_7d_avg": "1.00",
+  "pct_vs_prior_7d": "-100.0",
+  "top_page_path": "(none)",
+  "top_page_title": "No page visits",
+  "top_page_visits": 0,
+  "top_referrer": "No referrer recorded",
+  "top_referrer_visits": 0,
+  "observation": "A noticeably quieter day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-17T15:04:11+00:00",
+  "top_pages": [],
+  "top_referrers": []
 }
