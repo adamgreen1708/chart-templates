@@ -1,15 +1,72 @@
 {
-  "report_date": "2026-12-16",
-  "visits": 0,
-  "prior_7d_avg": "1.00",
-  "pct_vs_prior_7d": "-100.0",
-  "top_page_path": "(none)",
-  "top_page_title": "No page visits",
-  "top_page_visits": 0,
-  "top_referrer": "No referrer recorded",
-  "top_referrer_visits": 0,
-  "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-17T15:04:11+00:00",
-  "top_pages": [],
-  "top_referrers": []
+  "report_date": "2026-12-17",
+  "visits": 7,
+  "prior_7d_avg": "0.86",
+  "pct_vs_prior_7d": "716.7",
+  "top_page_path": "/stories/sunshine-the-shape-of-light",
+  "top_page_title": "Sunshine: The shape of light \u00b7 coffeetableviz",
+  "top_page_visits": 1,
+  "top_referrer": "Direct / unknown",
+  "top_referrer_visits": 1,
+  "observation": "A noticeably busier day than the seven-day baseline.",
+  "generated_at_utc": "2026-12-18T14:59:18+00:00",
+  "top_pages": [
+    {
+      "path_id": 129108590,
+      "path": "/stories/sunshine-the-shape-of-light",
+      "title": "Sunshine: The shape of light \u00b7 coffeetableviz",
+      "display": "Sunshine: The shape of light",
+      "count": 1
+    },
+    {
+      "path_id": 124906841,
+      "path": "/resources/epl-2026-27-unfolded",
+      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
+      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
+      "count": 1
+    },
+    {
+      "path_id": 109453963,
+      "path": "/resources/choosing-the-right-chart",
+      "title": "Choosing the right chart \u00b7 coffeetableviz",
+      "display": "Choosing the right chart",
+      "count": 1
+    },
+    {
+      "path_id": 109453481,
+      "path": "/resources",
+      "title": "Resources \u00b7 coffeetableviz",
+      "display": "Resources",
+      "count": 1
+    },
+    {
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
+      "count": 1
+    },
+    {
+      "path_id": 109446444,
+      "path": "/data-lens",
+      "title": "Data Lens \u00b7 coffeetableviz",
+      "display": "Data Lens",
+      "count": 1
+    },
+    {
+      "path_id": 109446267,
+      "path": "/archive",
+      "title": "Archive \u00b7 coffeetableviz",
+      "display": "Archive",
+      "count": 1
+    }
+  ],
+  "top_referrers": [
+    {
+      "id": null,
+      "name": "Direct / unknown",
+      "count": 1,
+      "ref_scheme": "o"
+    }
+  ]
 }
