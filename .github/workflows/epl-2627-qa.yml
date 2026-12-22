@@ -17,6 +17,8 @@ on:
       - "scripts/qa/epl_2627_browser_test.py"
       - ".github/workflows/epl-2627-qa.yml"
       - ".github/workflows/epl-2627-refresh.yml"
+      - ".github/workflows/epl-2627-watchdog.yml"
+      - "scripts/qa/test_epl_2627_provider.py"
   workflow_dispatch:
 
 permissions:

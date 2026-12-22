@@ -1,0 +1,90 @@
+name: EPL 2026-27 reliability watchdog
+on:
+  schedule:
+    - cron: '43 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+  issues: write
+concurrency:
+  group: epl-2627-watchdog
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+      REPO: ${{ github.repository }}
+      PAUSED: ${{ vars.EPL_AUTO_PUBLISH_PAUSED }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check actual refresh heartbeat, provider and deployed JSON
+        id: health
+        shell: bash
+        run: |
+          set -euo pipefail
+          healthy=true
+          cutoff=$(date -u -d '18 hours ago' +%s)
+          heartbeat=false
+          while read -r id; do
+            if gh api "repos/$REPO/actions/runs/$id/jobs" --jq '.jobs[].steps[] | select(.name == "Fetch authenticated football-data.org finished results and validate history" and .conclusion == "success") | .completed_at' | grep -q .; then
+              heartbeat=true
+              break
+            fi
+          done < <(gh api "repos/$REPO/actions/workflows/epl-2627-refresh.yml/runs?branch=main&per_page=30&status=success" --jq ".workflow_runs[] | select((.created_at | fromdateiso8601) >= $cutoff) | .id")
+          if [[ "$heartbeat" != true ]]; then
+            echo "No successful actual refresh in 18 hours"
+            healthy=false
+          fi
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/build_data.py --probe-provider --require-current || healthy=false
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/verify_live.py --expected site/assets/data/epl-2627-unfolded.json || healthy=false
+          echo "healthy=$healthy" >> "$GITHUB_OUTPUT"
+      - name: Recover through guarded refresh, never direct data writes
+        if: steps.health.outputs.healthy != 'true' && env.PAUSED != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          correlation="watchdog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh workflow run epl-2627-refresh.yml --repo "$REPO" --ref main -f mode=publish -f recovery_id="$correlation"
+          id=""
+          for i in $(seq 1 24); do
+            id=$(gh api "repos/$REPO/actions/workflows/epl-2627-refresh.yml/runs?event=workflow_dispatch&per_page=30" --jq ".workflow_runs[] | select(.display_title == \"EPL refresh ($correlation)\") | .id" | head -1)
+            [[ -n "$id" ]] && break
+            sleep 10
+          done
+          test -n "$id"
+          gh run watch "$id" --repo "$REPO" --exit-status --interval 15
+      - name: Recheck committed and live data after recovery
+        if: steps.health.outputs.healthy != 'true' && env.PAUSED != 'true'
+        run: |
+          git fetch origin main
+          git checkout --detach origin/main
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/build_data.py --check
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/build_data.py --probe-provider --require-current
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/verify_live.py --expected site/assets/data/epl-2627-unfolded.json --attempts 5 --delay 30
+      - name: Close resolved refresh issue
+        if: success() && env.PAUSED != 'true'
+        run: |
+          title="EPL 2026–27 daily refresh needs review"
+          gh issue list --repo "$REPO" --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "EPL 2026–27 daily refresh needs review") | .number' | while read -r issue; do
+            gh issue close "$issue" --repo "$REPO" --comment "Automatic watchdog verified source, refresh heartbeat and public data (or successful recovery). Run: $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
+          done
+      - name: Report unresolved failure or intentional pause
+        if: failure() || (steps.health.outputs.healthy != 'true' && env.PAUSED == 'true')
+        run: |
+          title="EPL 2026–27 daily refresh needs review"
+          msg="EPL watchdog could not establish healthy publication after automated recovery (or publication is paused). Review $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID. Do not bypass validation."
+          existing=$(gh issue list --repo "$REPO" --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "EPL 2026–27 daily refresh needs review") | .number' | head -1)
+          if [[ -n "$existing" ]]; then
+            gh issue comment "$existing" --repo "$REPO" --body "$msg"
+          else
+            gh issue create --repo "$REPO" --title "$title" --body "$msg"
+          fi
