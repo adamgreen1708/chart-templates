@@ -11,7 +11,7 @@ import json
 import os
 import re
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -126,14 +126,33 @@ def convert_payload(payload):
     writer.writerows(result)
     return csv_buffer.getvalue()
 
-# Confirmed via authenticated PR workflow run on 22 Nov 2026: the API returned
-# 107 real FINISHED fixtures through 21 Nov; a second API request immediately
-# returned a stale 100-game snapshot. Keep this dated, evidence-based floor:
-# accepting fewer matches would knowingly throw away legitimate results.
-VERIFIED_FLOOR = 107
-VERIFIED_THROUGH = date(2026, 11, 21)
+class TransientSourceError(RuntimeError):
+    """Retryable network, cache or fixture-status problem; never publish it."""
+
+
+def check_overdue_fixtures(payload, now=None):
+    """A known kickoff over 24h ago must not remain unresolved.
+    Explicitly postponed/cancelled fixtures are not presumed played.
+    """
+    now = now or datetime.now(timezone.utc)
+    overdue = []
+    for match in payload["matches"]:
+        if match.get("status") not in {"SCHEDULED", "TIMED", "IN_PLAY", "PAUSED"}:
+            continue
+        try:
+            kickoff = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
+            if kickoff.tzinfo is None:
+                raise ValueError("Missing kickoff timezone")
+        except (KeyError, TypeError, AttributeError, ValueError) as exc:
+            raise ValueError("Invalid scheduled fixture date") from exc
+        if now - kickoff > timedelta(hours=24):
+            overdue.append(match.get("id"))
+    if overdue:
+        raise TransientSourceError(f"Provider has unresolved fixtures over 24h after kickoff: {overdue}")
+
 
 def fetch_source():
+    """Fetch one snapshot. The caller retries against its actual committed baseline."""
     token = os.environ.get("FOOTBALL_DATA_ORG_TOKEN", "").strip()
     if not token:
         raise RuntimeError("GitHub secret FOOTBALL_DATA_ORG_TOKEN is missing")
@@ -141,35 +160,23 @@ def fetch_source():
         "X-Auth-Token": token,
         "Accept": "application/json",
         "Cache-Control": "no-cache",
-        "User-Agent": "coffeetableviz-2627-verified-results/1.0",
+        "User-Agent": "coffeetableviz-2627-verified-results/2.0",
     })
-    last_count = 0
-    last_date = None
-    for attempt in range(3):
-        try:
-            with urlopen(request, timeout=45) as response:
-                raw = response.read(4000001)
-                if len(raw) > 4000000:
-                    raise ValueError("Provider payload exceeds reasonable EPL season size")
-        except HTTPError as exc:
-            raise RuntimeError(f"football-data.org returned HTTP {exc.code} (token, plan or API access issue)") from None
-        except (URLError, OSError, TimeoutError) as exc:
-            raise RuntimeError("Could not contact football-data.org securely") from exc
-        try:
-            payload = json.loads(raw.decode("utf-8-sig"))
-        except (ValueError, UnicodeError) as exc:
-            raise ValueError("Provider returned invalid JSON") from exc
-        converted = convert_payload(payload)
-        finished = list(csv.DictReader(io.StringIO(converted)))
-        last_count = len(finished)
-        last_date = max(datetime.strptime(m["Date"], "%d/%m/%Y").date() for m in finished)
-        if last_count >= VERIFIED_FLOOR and last_date >= VERIFIED_THROUGH:
-            return converted
-        print(f"Stale provider cache response ({last_count} finished, latest {last_date}); "
-              f"verified minimum is {VERIFIED_FLOOR} through {VERIFIED_THROUGH}. "
-              "Will not publish this response.", flush=True)
-        if attempt < 2:
-            time.sleep(4 * (attempt + 1))
-    raise RuntimeError(
-        f"football-data.org remained stale after three requests: {last_count} fixtures "
-        f"through {last_date}; at least {VERIFIED_FLOOR} through {VERIFIED_THROUGH} required")
+    try:
+        with urlopen(request, timeout=45) as response:
+            raw = response.read(4000001)
+            if len(raw) > 4000000:
+                raise ValueError("Provider payload exceeds reasonable EPL season size")
+    except HTTPError as exc:
+        if exc.code == 429 or 500 <= exc.code <= 599:
+            raise TransientSourceError(f"football-data.org temporary HTTP {exc.code}") from None
+        raise RuntimeError(f"football-data.org returned HTTP {exc.code} (token, plan or API access issue)") from None
+    except (URLError, OSError, TimeoutError) as exc:
+        raise TransientSourceError("Could not contact football-data.org securely") from exc
+    try:
+        payload = json.loads(raw.decode("utf-8-sig"))
+    except (ValueError, UnicodeError) as exc:
+        raise ValueError("Provider returned invalid JSON") from exc
+    converted = convert_payload(payload)
+    check_overdue_fixtures(payload)
+    return converted

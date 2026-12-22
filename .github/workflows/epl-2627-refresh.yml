@@ -1,11 +1,12 @@
 name: Daily EPL 2026-27 verified results refresh
+run-name: EPL refresh (${{ inputs.recovery_id || github.event_name }})
 on:
   schedule:
-    # Three opportunities daily: 08:17, 12:17, 20:17 Europe/London.
+    # Four opportunities daily: 08:17, 12:17, 20:17, 23:17 Europe/London.
     # Off-peak minute and independent fallback slots mitigate delayed/dropped GitHub cron events.
     # Both UTC variants fire; the DST gate skips the non-matching variant.
-    - cron: '17 7,11,19 * * *'
-    - cron: '17 8,12,20 * * *'
+    - cron: '17 7,11,19,22 * * *'
+    - cron: '17 8,12,20,23 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -14,6 +15,10 @@ on:
         type: choice
         default: review
         options: [review, publish]
+      recovery_id:
+        description: 'Optional watchdog correlation ID'
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -44,7 +49,7 @@ jobs:
           from zoneinfo import ZoneInfo
           uk=datetime.now(ZoneInfo('Europe/London'))
           # GitHub cron may run late, so match the scheduled cron to UK DST.
-          expected='17 7,11,19 * * *' if uk.utcoffset()==timedelta(hours=1) else '17 8,12,20 * * *'
+          expected='17 7,11,19,22 * * *' if uk.utcoffset()==timedelta(hours=1) else '17 8,12,20,23 * * *'
           received=os.environ.get('EVENT_SCHEDULE','')
           allowed=os.environ['EVENT_NAME']!='schedule' or received==expected
           print('proceed='+('true' if allowed else 'false'))
@@ -233,19 +238,16 @@ jobs:
           fi
           gh pr merge "$PR" --repo "$REPO" --squash --delete-branch \
             --match-head-commit "$head_sha"
-      - name: Alert on failure or blocked automation
-        if: failure()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.EPL_PR_TOKEN || github.token }}
-          REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: Confirm public site matches published main
+        if: >-
+          steps.uk_clock.outputs.proceed == 'true' &&
+          vars.EPL_AUTO_PUBLISH_PAUSED != 'true' &&
+          (github.event_name == 'schedule' || inputs.mode == 'publish')
         run: |
-          title="EPL 2026–27 daily refresh needs review"
-          existing="$(gh issue list --repo "$REPO" --state open --search "$title in:title" --json number --jq '.[0].number' || true)"
-          msg="The daily verified EPL refresh failed. Review run: $RUN_URL. Existing published data must be left unchanged until checks and permissions are repaired."
-          if [[ -n "$existing" ]]; then
-            gh issue comment "$existing" --repo "$REPO" --body "$msg"
-          else
-            gh issue create --repo "$REPO" --title "$title" --body "$msg"
-          fi
+          git fetch origin main
+          git show origin/main:site/assets/data/epl-2627-unfolded.json > /tmp/epl-published.json
+          python archive/projects/2026-11-epl-2627-unfolded/scripts/verify_live.py --expected /tmp/epl-published.json --attempts 10 --delay 30
+      - name: Record failure for watchdog recovery
+        if: failure()
+        run: |
+          echo 'EPL refresh failed closed. The independent watchdog checks freshness, retries and opens an issue only if recovery fails.' >> "$GITHUB_STEP_SUMMARY"

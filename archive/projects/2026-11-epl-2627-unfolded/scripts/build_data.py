@@ -132,6 +132,36 @@ def fetch_source():
             print(f"Source attempt {attempt} failed: {exc}",flush=True)
             time.sleep(6*attempt)
 
+def score_index(matches):
+    return {(r["HomeTeam"], r["AwayTeam"]):
+            (r["FTHG"], r["FTAG"], r["FTR"], r["Date"]) for r in matches}
+
+
+def checked_provider_snapshot(old, fetch, sleep=time.sleep):
+    """Retry transient failures or missing history, never accept a revised score/date."""
+    from football_data_org import TransientSourceError
+    baseline = score_index(old)
+    delays = (15, 30, 60)
+    for attempt in range(len(delays) + 1):
+        try:
+            matches = validate(fetch())
+            incoming = score_index(matches)
+            revised = sorted(k for k, v in baseline.items()
+                             if k in incoming and incoming[k] != v)
+            if revised:
+                raise ValueError(f"Historical results changed; editorial review required: {revised}")
+            missing = sorted(set(baseline) - set(incoming))
+            if missing:
+                raise TransientSourceError(
+                    f"Provider omitted {len(missing)} of {len(baseline)} verified fixtures: {missing}")
+            return matches
+        except TransientSourceError as exc:
+            if attempt == len(delays):
+                raise RuntimeError(f"Provider recovery exhausted: {exc}") from exc
+            print(f"Provider attempt {attempt + 1} failed: {exc}; retry in {delays[attempt]}s", flush=True)
+            sleep(delays[attempt])
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--refresh",action="store_true",help="Download original 2627/E0.csv, validate and reject changes to past scores")
@@ -140,15 +170,18 @@ def main():
                         help="Upstream used with --refresh or --probe-provider (default: authenticated v4 API)")
     parser.add_argument("--probe-provider",action="store_true",
                         help="Read-only authenticated provider/history check; never modifies committed files")
+    parser.add_argument("--require-current",action="store_true",
+                        help="Read-only watchdog: fail if the provider has new finished results not in committed data")
     args=parser.parse_args()
+    if args.require_current and (not args.probe_provider or args.refresh):
+        parser.error("--require-current requires --probe-provider without --refresh")
     old=validate(INPUT.read_text(encoding="utf-8-sig"))
     if args.refresh or args.probe_provider:
         if args.provider == "football-data-org":
             import football_data_org
-            incoming = football_data_org.fetch_source()
+            matches = checked_provider_snapshot(old, football_data_org.fetch_source)
         else:
-            incoming = fetch_source()
-        matches = validate(incoming)
+            matches = validate(fetch_source())
     else:
         matches = old
     old_scores={(r["HomeTeam"],r["AwayTeam"]):(r["FTHG"],r["FTAG"],r["FTR"],r["Date"]) for r in old}
@@ -157,6 +190,8 @@ def main():
     revised=[k for k,v in old_scores.items() if k in new_scores and new_scores[k]!=v]
     if missing or revised or len(matches)<len(old):
         raise ValueError(f"Historical results disappeared/changed; editorial review required. Missing={sorted(missing)} revised={sorted(revised)}")
+    if args.require_current and len(matches) != len(old):
+        raise RuntimeError(f"Committed data is behind the provider: {len(old)} vs {len(matches)} completed matches")
     if args.probe_provider:
         if not args.refresh:
             print(f"PROVIDER PASS (READ ONLY): {args.provider}; {len(matches)} completed; "
