@@ -5,7 +5,7 @@ CHART_CONFIG = {
     "render_profile": "social_square",
     "title": "The Bond Underground",
     "subtitle": "Nine actors. Ten films. Connections beyond 007.",
-    "explainer": "Selected film credits in release order; distance is schematic.",
+    "explainer": "Selected credits in release order. Distance is schematic.",
     "output_file": "output/bond_underground.png",
     "dpi": 200,
     "source_text": "Sources: 007, AFI, studios, British Council",
@@ -31,10 +31,10 @@ CHART_CONFIG = {
             ],
             "label": "GoldenEye",
             "offset": [
-                0,
+                -2,
                 16
             ],
-            "ha": "center",
+            "ha": "right",
             "va": "bottom"
         },
         "world": {
@@ -57,10 +57,10 @@ CHART_CONFIG = {
             ],
             "label": "Harry Potter:\nGoblet of Fire",
             "offset": [
-                0,
-                -16
+                -13,
+                -10
             ],
-            "ha": "center",
+            "ha": "right",
             "va": "top"
         },
         "casino": {
@@ -70,11 +70,11 @@ CHART_CONFIG = {
             ],
             "label": "Casino\nRoyale",
             "offset": [
-                -10,
-                -15
+                -15,
+                14
             ],
             "ha": "right",
-            "va": "top"
+            "va": "bottom"
         },
         "compass": {
             "xy": [
@@ -96,11 +96,11 @@ CHART_CONFIG = {
             ],
             "label": "The Man with\nthe Golden Gun",
             "offset": [
-                0,
-                16
+                14,
+                0
             ],
-            "ha": "center",
-            "va": "bottom"
+            "ha": "left",
+            "va": "center"
         },
         "clash": {
             "xy": [
@@ -122,10 +122,10 @@ CHART_CONFIG = {
             ],
             "label": "Skyfall",
             "offset": [
-                0,
-                16
+                13,
+                14
             ],
-            "ha": "center",
+            "ha": "left",
             "va": "bottom"
         },
         "musketeers": {
@@ -135,11 +135,11 @@ CHART_CONFIG = {
             ],
             "label": "The Three\nMusketeers",
             "offset": [
-                0,
-                -16
+                12,
+                -2
             ],
-            "ha": "center",
-            "va": "top"
+            "ha": "left",
+            "va": "center"
         },
         "spectre": {
             "xy": [
