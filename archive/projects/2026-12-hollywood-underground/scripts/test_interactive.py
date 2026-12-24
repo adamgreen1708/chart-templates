@@ -17,17 +17,17 @@ function checkFrame(width,height){return new Promise((resolve,reject)=>{
  f.onload=()=>{try{
   const d=f.contentDocument,w=f.contentWindow,q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
   const select=n=>{q('#actorSelect').value=n;q('#actorSelect').dispatchEvent(new w.Event('change',{bubbles:true}))};
-  assert(qa('.station').length===55,'station count');assert(qa('.route').length===18,'route count');assert(qa('.route-code').length===146,'route-code count');
+  assert(qa('.station').length===54,'station count');assert(![...q('#actorSelect').options].some(o=>['Michael Caine','Robert Pattinson'].includes(o.value)),'non-Bond actors removed');assert(qa('.route').length===18,'route count');assert(qa('.route-code').length===147,'route-code count');
   select('George Lazenby');assert(qa('.station:not(.dim)').length===1,'Lazenby station');assert(!q('#career').hidden,'career shown');assert(qa('#creditlist li').length>1,'solo credits');
   q('#onlyShared').checked=true;q('#onlyShared').dispatchEvent(new w.Event('change'));assert(qa('#creditlist li').length===1,'one shared credit');
-  select('Daniel Craig');assert(qa('.station:not(.dim)').length===6,'Craig stations');assert(qa('#creditlist li').length===6,'Craig shared credits');
-  q('#onlyShared').checked=false;q('#onlyShared').dispatchEvent(new w.Event('change'));assert(qa('#creditlist li').length>6,'Craig career credits');
-  q('#all').click();assert(qa('.station:not(.dim)').length===55,'reset');assert(q('#career').hidden,'reset career');
+  select('Daniel Craig');assert(qa('.station:not(.dim)').length===9,'Craig stations');assert(q('#readout').textContent.includes('Qualifying Bond credit: Casino Royale'),'Bond proof shown');assert(qa('#creditlist li').length===9,'Craig shared credits');
+  q('#onlyShared').checked=false;q('#onlyShared').dispatchEvent(new w.Event('change'));assert(qa('#creditlist li').length>9,'Craig career credits');
+  q('#all').click();assert(qa('.station:not(.dim)').length===54,'reset');assert(q('#career').hidden,'reset career');
   q('#zoom').click();if(width<1100)assert(q('#map').scrollWidth>q('#map').clientWidth,'expanded scrolling');q('#zoom').click();
   q('.station[data-id="Q151904"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));assert(q('#readout').textContent.includes('Casino Royale')&&q('#readout').textContent.includes('Daniel Craig'),'film click');
   assert(d.documentElement.scrollWidth <= width+1,'page overflow at '+width);
   if(width<600)assert(w.getComputedStyle(q('#chips')).display==='none','mobile chips compact');
-  checks.push({width,height,shared_stations:55,actor_routes:18,film_click:true,highlight:true,career_filter:true,zoom:true,page_overflow:false});f.remove();resolve();
+  checks.push({width,height,shared_stations:54,actor_routes:18,film_click:true,highlight:true,career_filter:true,zoom:true,page_overflow:false});f.remove();resolve();
  }catch(e){reject(e)}};
  f.srcdoc=source;document.body.appendChild(f);
 })}

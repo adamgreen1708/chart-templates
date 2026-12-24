@@ -1,5 +1,5 @@
 SELECT ?imdb ?person ?film ?filmLabel ?filmIMDb ?type ?typeLabel (MIN(?date) AS ?firstRelease) WHERE {
-VALUES ?imdb { "nm0000125" "nm0000549" "nm0001096" "nm0493872" "nm0000112" "nm0185819" "nm0001132" "nm0000146" "nm0001059" "nm0000489" "nm1200692" "nm0586568" "nm0910607" "nm0000323" "nm1500155" "nm0005155" "nm0561755" "nm0496866" }
+VALUES ?imdb { "nm0000125" "nm0000549" "nm0001096" "nm0493872" "nm0000112" "nm0185819" "nm0001132" "nm0000146" "nm0001059" "nm0000489" "nm1200692" "nm0586568" "nm0910607" "nm0000293" "nm0924210" "nm0005155" "nm0561755" "nm0496866" }
 ?person wdt:P345 ?imdb .
 ?film wdt:P161 ?person ; wdt:P31 ?type .
 ?type wdt:P279* wd:Q11424 .

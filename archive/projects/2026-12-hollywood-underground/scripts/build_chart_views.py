@@ -11,15 +11,20 @@ def prepare():
     assert len({a['color'].casefold() for a in actors})==18
     assert len({a['code'] for a in actors})==18 and all(len(a['code'])==2 for a in actors)
     cmap={(c['film_id'],c['actor']):c for c in credits}
-    assert len(cmap)==len(credits)==1166
-    assert len(stations)==len({s['film_id'] for s in stations})==55
+    assert len(cmap)==len(credits)==1111
+    assert len(stations)==len({s['film_id'] for s in stations})==54
     stations=sorted(stations,key=lambda s:(int(s['release_year']),s['film_title'].casefold(),s['film_id']))
     for s in stations:
         s['actors']=s['actors'].split('|');s['release_year']=int(s['release_year'])
         assert len(set(s['actors']))==len(s['actors'])>=2
         assert all(cmap[(s['film_id'],n)]['status']=='corroborated_cast' for n in s['actors'])
         assert s['cast_audit_url'].startswith('https://')
-    assert sum(len(s['actors']) for s in stations)==146
+    assert sum(len(s['actors']) for s in stations)==147
+    # Every route must have a corroborated, released, official Eon Bond-film credit.
+    station_by_id={s['film_id']:s for s in stations}
+    assert all(a['name'] in station_by_id[a['bond_film_id']]['actors'] and a['bond_source_url'].startswith('https://') for a in actors)
+    assert set(c['actor'] for c in credits)==set(names)
+    assert not {'Michael Caine','Robert Pattinson'}.intersection(names)
     # Connected actor graph, including one-station George Lazenby.
     seen={names[0]}
     while True:
