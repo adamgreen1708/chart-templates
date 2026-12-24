@@ -4,7 +4,7 @@
     {
       "width": 1280,
       "height": 900,
-      "shared_stations": 55,
+      "shared_stations": 54,
       "actor_routes": 18,
       "film_click": true,
       "highlight": true,
@@ -15,7 +15,7 @@
     {
       "width": 390,
       "height": 844,
-      "shared_stations": 55,
+      "shared_stations": 54,
       "actor_routes": 18,
       "film_click": true,
       "highlight": true,
@@ -26,7 +26,7 @@
     {
       "width": 320,
       "height": 700,
-      "shared_stations": 55,
+      "shared_stations": 54,
       "actor_routes": 18,
       "film_click": true,
       "highlight": true,
