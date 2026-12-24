@@ -73,3 +73,8 @@ if __name__=='__main__':
         template=(P/'interactive'/'template.html').read_text(encoding='utf8')
         safe=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
         (out/'hollywood_underground.html').write_text(template.replace('/*__NETWORK_DATA__*/',safe),encoding='utf8')
+
+        from test_interactive import check_explorer
+        qa=check_explorer(out/'hollywood_underground.html')
+        (out/'interactive_qa.json').write_text(json.dumps(qa,indent=2),encoding='utf8')
+        print('Interactive QA:',json.dumps(qa))

@@ -1,3 +1,4 @@
+# Interactive review QA rerun. Static layout unchanged.
 CHART_CONFIG = {
     "chart_type": "career_transfer_map",
     "data_format": "long",
