@@ -12,34 +12,34 @@ def render_career_transfer_map(repo_root,config,rows):
     data=json.loads((root/config['layout_file']).read_text(encoding='utf8'))
     assert {r['film_id'] for r in rows}=={s['film_id'] for s in data['stations']}
     assert len(rows)==data['counts']['stations']
-    width=1200; top=345; height=top+data['map_height']+100
+    width=1200; top=376; height=top+data['map_height']+100
     fig=plt.figure(figsize=(8,8*height/width),facecolor=BG)
     ax=fig.add_axes([0,0,1,1]);ax.set_xlim(0,width);ax.set_ylim(height,0);ax.set_aspect('equal');ax.axis('off')
     ax.text(48,50,config['title'],fontsize=26,fontweight='bold',color=TEXT,va='top')
     ax.text(48,110,config['subtitle'],fontsize=15,color=TEXT,va='top')
-    ax.text(48,149,'Transfer at a white station. Crossings without a station are not connections.',fontsize=11.7,color=MUTED,va='top')
-    ax.text(48,180,'Film release order; distance schematic. Shared credits only. Full source-listed careers in explorer.',fontsize=10.7,color=MUTED,va='top')
+    ax.text(48,149,'Transfer at a white station. Each actor has a unique two-letter route code.',fontsize=11.7,color=MUTED,va='top')
+    ax.text(48,180,'Crossings without a station are not connections. Film order, not elapsed time.',fontsize=10.7,color=MUTED,va='top')
     for i,a in enumerate(data['actors']):
-        col=i//6; row=i%6;x=53+col*384;y=223+row*19
+        col=i//6; row=i%6;x=53+col*384;y=223+row*23
         ax.plot([x,x+30],[y,y],lw=3.7,color=a['color'],solid_capstyle='round')
-        ax.text(x+39,y,a['name'],fontsize=10.3,va='center',color=TEXT)
+        ax.text(x+39,y,a['code']+' · '+a['name'],fontsize=10.0,va='center',color=TEXT)
     for a in data['actors']:
         p=data['paths'][a['name']]
         line,=ax.plot([q[0] for q in p],[top+q[1] for q in p],lw=2.85,color=a['color'],solid_capstyle='round',solid_joinstyle='round',zorder=2)
         line.set_path_effects([pe.Stroke(linewidth=4.5,foreground=BG),pe.Normal()])
-    last_year=None
+    actor_codes={a['name']:a['code'] for a in data['actors']}
     for s in data['stations']:
         y=top+s['y']; x0,x1=s['span']
         ax.plot([42,620],[y+22,y+22],lw=.35,color='#D4D7DA',zorder=0)
         ax.text(48,y,str(s['release_year']),va='center',fontsize=9.5,color=MUTED)
         title='\n'.join(textwrap.wrap(s['film_title'],43))
         ax.text(146,y,title,va='center',fontsize=11.1,fontweight='medium',color=TEXT,linespacing=1.04)
-        patch=FancyBboxPatch((x0-9,y-9),x1-x0+18,18,boxstyle='round,pad=0,rounding_size=9',
+        patch=FancyBboxPatch((x0-13,y-12),x1-x0+26,24,boxstyle='round,pad=0,rounding_size=12',
                               facecolor='white',edgecolor=TEXT,linewidth=1.45,zorder=5)
         ax.add_patch(patch)
         # Distinct small ring on each true member; all participants adjacent in this row.
         for n in s['actors']:
-            ax.scatter([s['positions'][n]],[y],s=12,c='white',edgecolors=TEXT,linewidths=.8,zorder=6)
+            ax.text(s['positions'][n],y,actor_codes[n],fontsize=6.5,fontweight='bold',ha='center',va='center',color=TEXT,zorder=6)
     ax.text(48,height-48,'Adam Green | coffeetableviz',fontsize=11,color=MUTED)
     ax.text(width-48,height-48,'Wikidata + corroborating cast listings | 24 Dec 2026',fontsize=9.5,color=MUTED,ha='right')
     output=root/config['output_file']; output.parent.mkdir(parents=True,exist_ok=True)

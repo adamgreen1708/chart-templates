@@ -8,6 +8,8 @@ def prepare():
     actors=read('actor_cohort.csv');credits=read('career_credit_candidates.csv');stations=read('shared_film_stations.csv')
     names=[a['name'] for a in actors]
     assert len(names)==len(set(names))==18
+    assert len({a['color'].casefold() for a in actors})==18
+    assert len({a['code'] for a in actors})==18 and all(len(a['code'])==2 for a in actors)
     cmap={(c['film_id'],c['actor']):c for c in credits}
     assert len(cmap)==len(credits)==1166
     assert len(stations)==len({s['film_id'] for s in stations})==55

@@ -17,7 +17,7 @@ function checkFrame(width,height){return new Promise((resolve,reject)=>{
  f.onload=()=>{try{
   const d=f.contentDocument,w=f.contentWindow,q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
   const select=n=>{q('#actorSelect').value=n;q('#actorSelect').dispatchEvent(new w.Event('change',{bubbles:true}))};
-  assert(qa('.station').length===55,'station count');assert(qa('.route').length===18,'route count');
+  assert(qa('.station').length===55,'station count');assert(qa('.route').length===18,'route count');assert(qa('.route-code').length===146,'route-code count');
   select('George Lazenby');assert(qa('.station:not(.dim)').length===1,'Lazenby station');assert(!q('#career').hidden,'career shown');assert(qa('#creditlist li').length>1,'solo credits');
   q('#onlyShared').checked=true;q('#onlyShared').dispatchEvent(new w.Event('change'));assert(qa('#creditlist li').length===1,'one shared credit');
   select('Daniel Craig');assert(qa('.station:not(.dim)').length===6,'Craig stations');assert(qa('#creditlist li').length===6,'Craig shared credits');
