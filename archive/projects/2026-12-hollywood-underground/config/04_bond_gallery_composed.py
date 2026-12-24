@@ -10,6 +10,8 @@ CHART_CONFIG = {
     "output_file": "archive/projects/2026-12-hollywood-underground/output/bond_underground_gallery_composed.png",
     "title": "The Bond Underground",
     "subtitle": "18 Bond cast members • 54 shared films • 147 co-credits",
+    "bond_actor_order": ["Sean Connery", "George Lazenby", "Roger Moore", "Timothy Dalton", "Pierce Brosnan", "Daniel Craig"],
+    "bond_actor_order_source": "https://www.007.com/007-first-and-last",
     "render_profile": "standard",
     "dpi": 240,
     "source_text": "Wikidata + corroborating cast listings; provisional career coverage.",

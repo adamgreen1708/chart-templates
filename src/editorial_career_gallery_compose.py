@@ -84,6 +84,18 @@ def render_career_gallery_compose(repo_root,config,rows):
     station_index={r['film_id']:r for r in data['stations']}
     assert len(bond_ids)==len(bond_rows)==25 and bond_ids<=set(station_index)
     assert all(r['film_title']==station_index[r['film_id']]['film_title'] and int(r['release_year'])==station_index[r['film_id']]['release_year'] and r['source_url']=='https://www.007.com/the-films/' for r in bond_rows)
+    # The official 007 screen actors are in first-film order. Supporting
+    # cast are ordered by their first mapped official Bond credit, not birth
+    # year or arbitrary route order. Ties sort by surname then first name.
+    lead_names=list(config['bond_actor_order'])
+    assert len(lead_names)==len(set(lead_names))==6
+    actor_index={a['name']:a for a in data['actors']}
+    first_bond_year={n:min(s['release_year'] for s in data['stations'] if s['film_id'] in bond_ids and n in s['actors']) for n in actor_index}
+    assert set(lead_names)<=set(actor_index)
+    assert [first_bond_year[n] for n in lead_names]==sorted(first_bond_year[n] for n in lead_names)
+    supports=sorted(set(actor_index)-set(lead_names),key=lambda n:(first_bond_year[n],n.split()[-1].casefold(),n.casefold()))
+    legend=[actor_index[n] for n in lead_names+supports]
+    assert len(legend)==len(actor_index)==18
     p,paths,centres,W,H=compose(data)
     bg='#F3F4F6'; ink='#171B20';muted='#53606B'
     fig=plt.figure(figsize=(22,22*H/W),facecolor=bg)
@@ -94,7 +106,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     label(150,272,'18 Bond cast members  ·  54 shared films  ·  147 co-credits',fontsize=15,va='top')
     label(W-150,116,'1948–2021',fontsize=28,weight='bold',ha='right',va='top')
     label(W-150,252,'CAREER CONNECTIONS  /  GALLERY EDITION',fontsize=11,ha='right',color=muted,va='top')
-    label(150,361,'Follow an actor’s colour. Change routes at a white interchange. Bold titles mark official Bond films.',
+    label(150,361,'Follow an actor’s colour; change at a white interchange. Bold titles = official Bond films. Bold initials = actors who played 007.',
           color=muted,fontsize=11.1,va='top')
     codes={a['name']:a['code'] for a in data['actors']}
     # For every film, choose a horizontal label above/below alternating.
@@ -139,16 +151,24 @@ def render_career_gallery_compose(repo_root,config,rows):
                                   boxstyle='round,pad=0,rounding_size=17',
                                   facecolor='white',edgecolor=ink,lw=1.15,zorder=5))
         for n in s['actors']:
-            code_texts.append((label(x,q['lanes'][n],codes[n],fontsize=6.7,weight='bold',
+            code_texts.append((label(x,q['lanes'][n],codes[n],fontsize=7.4 if n in lead_names else 6.7,
+                  weight='bold' if n in lead_names else 'normal',color=ink if n in lead_names else muted,
                   va='center',ha='center',zorder=6),x,lo,hi))
 
     # Direction annotations fit between the three deliberate route bands, not
     # over the actor lines or film names. Dates in the labels carry chronology.
     ax.plot([150,W-150],[3050,3050],color='#D3D8DD',lw=.8)
-    for i,a in enumerate(data['actors']):
-        c,r=i%6,i//6;x=150+c*(W-300)/6;y=3105+r*60
-        ax.plot([x,x+72],[y,y],color=a['color'],lw=4.15,solid_capstyle='round')
-        label(x+90,y,f"{a['code']}  {a['name']}",fontsize=11.3,va='center')
+    # Group the chronological Bond leads as the first row and supporting
+    # cast as the next two rows. Station code positions continue to follow
+    # their actual rail positions; only the key changes order.
+    key_texts=[]
+    key_texts.append(label(150,3104,'BOND ACTORS',fontsize=10.1,weight='bold',va='center'))
+    key_texts.append(label(150,3192,'SUPPORTING\nCAST',fontsize=10.1,color=muted,va='center',linespacing=1.03))
+    for i,a in enumerate(legend):
+        c,r=i%6,i//6;x=490+c*(W-640)/6;y=3104+r*60
+        ax.plot([x,x+62],[y,y],color=a['color'],lw=4.15,solid_capstyle='round')
+        key_texts.append(label(x+78,y,f"{a['code']}  {a['name']}",fontsize=10.75,
+                               weight='bold' if r==0 else 'normal',color=ink if r==0 else muted,va='center'))
     label(150,H-33,'Adam Green  /  coffeetableviz',fontsize=10.2,va='center',weight='medium')
     label(W-150,H-33,'Wikidata + cast listings; official films: 007.com  ·  selected cohort; film order, not elapsed time',fontsize=9.1,color=muted,ha='right',va='center')
 
@@ -160,6 +180,13 @@ def render_career_gallery_compose(repo_root,config,rows):
     for t,x,lo,hi in code_texts:
         bb=t.get_window_extent(renderer);x0,y1=inv.transform((bb.x0,bb.y0));x1,y0=inv.transform((bb.x1,bb.y1))
         assert x0>=x-27 and x1<=x+27 and y0>=lo-17 and y1<=hi+17,(t.get_text(),x0,x1,y0,y1)
+    assert sum(t.get_fontweight()=='bold' for t,*_ in code_texts)==sum(n in lead_names for s in data['stations'] for n in s['actors'])
+    key_boxes=[]
+    for t in key_texts:
+        bb=t.get_window_extent(renderer);x0,y1=inv.transform((bb.x0,bb.y0));x1,y0=inv.transform((bb.x1,bb.y1))
+        assert x0>=135 and x1<W-135 and y0>3055 and y1<3260,(t.get_text(),x0,x1,y0,y1)
+        assert not any(bb.overlaps(x) for x in key_boxes),('legend overlap',t.get_text())
+        key_boxes.append(bb)
     boxes=[]
     for t in label_texts:
         bb=t.get_window_extent(renderer);x0,y1=inv.transform((bb.x0,bb.y0));x1,y0=inv.transform((bb.x1,bb.y1))
@@ -174,5 +201,6 @@ def render_career_gallery_compose(repo_root,config,rows):
     with Image.open(output) as im:
         for w in (1600,390,320):
             im.convert('RGB').resize((w,round(im.height*w/im.width)),Image.Resampling.LANCZOS).save(output.with_name(f'qa_{w}_{output.name}'))
+    print('Key order:',[(a['name'],first_bond_year[a['name']]) for a in legend])
     print('Composed print QA',len(p),'stations',len(paths),'actor paths, two continuous folds,',len(bond_ids),'official Bond labels,',len(code_texts),'padded actor codes')
     return output
