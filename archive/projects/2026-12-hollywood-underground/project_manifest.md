@@ -19,3 +19,6 @@ Chronological metro strip with 45-degree bends and grouped true participants in 
 
 ## Gallery landscape edition
 Review-only 1.76:1 gallery print. Rigid rotation of the same verified octilinear network, colour and route codes unchanged; every film title and year retained with alternating direct labels and thin neutral reference leaders. One high-resolution PNG plus a vector PDF, both generated through the existing archived-project CI renderer; original vertical image and private explorer remain intact. No publish asset mapping.
+
+## Two-dimensional gallery schematic
+With viewer feedback on angled labels, this separate print edition uses horizontal film names and a weighted network layout, not a time axis. Every actor route follows its successive shared-film credits (129 actor edges, 82 bundled film pairs). Octilinear connections route around all film titles; non-station crossings carry no interchange meaning. Reference colour codes and 54 station names retained.
