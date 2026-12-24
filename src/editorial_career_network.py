@@ -175,14 +175,14 @@ def render_career_network(repo_root,config,rows):
     station_texts=[]
     for i,s in enumerate(stations):
         x,y=xy(pos[i]); ns=s['actors']
-        wd=26*len(ns)+18
+        wd=30*len(ns)+16
         shared_exit=any(v>1 and pos[i] in e for e,v in uses.items())
         hh=46 if shared_exit else 18
         wd=max(wd,100) if shared_exit else wd
         ax.add_patch(FancyBboxPatch((x-wd/2,y-hh),wd,2*hh,boxstyle='round,pad=0,rounding_size=16',
                                   facecolor='white',edgecolor=ink,linewidth=1.05,zorder=5))
         for j,name in enumerate(ns):
-            label(x+(j-(len(ns)-1)/2)*26,y,codes[name],fontsize=5.65,weight='bold',ha='center',va='center',zorder=6)
+            label(x+(j-(len(ns)-1)/2)*30,y,codes[name],fontsize=5.35,weight='bold',ha='center',va='center',zorder=6)
         title='\n'.join(textwrap.wrap(s['film_title'],width=19,break_long_words=False,break_on_hyphens=False))
         # Label block is vacant by construction: no route traverses it.
         station_texts.append(label(x,y-hh-12,title+'\n'+str(s['release_year']),ha='center',va='bottom',

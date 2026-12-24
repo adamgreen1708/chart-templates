@@ -1,3 +1,4 @@
+# Gallery review: separated actor code lettering.
 CHART_CONFIG = {
     "chart_type": "career_transfer_map",
     "layout_variant": "gallery_schematic",
