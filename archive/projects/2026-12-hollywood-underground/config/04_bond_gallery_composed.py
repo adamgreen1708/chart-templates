@@ -1,3 +1,4 @@
+# Hand-set long film title breaks to avoid orphan words or numbers.
 # Keep film title and year together in one horizontal label.
 CHART_CONFIG = {
     "chart_type": "career_transfer_map",

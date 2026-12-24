@@ -93,6 +93,16 @@ def render_career_gallery_compose(repo_root,config,rows):
     # For every film, choose a horizontal label above/below alternating.
     # Use nearby rails' envelope, rather than remote fixed leader-line bands.
     label_texts=[]
+    # Hand-set breaks on long titles; keep phrases and numbered parts together.
+    breaks={
+        "The Pirates of Blood River":"The Pirates of\nBlood River",
+        "Bons Baisers de Hong Kong":"Bons Baisers de\nHong Kong",
+        "The Lord of the Rings: The Fellowship of the Ring":"The Lord of the Rings:\nThe Fellowship\nof the Ring",
+        "Harry Potter and the Deathly Hallows – Part 1":"Harry Potter and the\nDeathly Hallows\n– Part 1",
+        "Harry Potter and the Deathly Hallows – Part 2":"Harry Potter and the\nDeathly Hallows\n– Part 2",
+        "Percy Jackson & the Olympians: The Lightning Thief":"Percy Jackson & the\nOlympians:\nThe Lightning Thief",
+        "Miss Peregrine's Home for Peculiar Children":"Miss Peregrine's Home\nfor Peculiar Children",
+    }
     for i,s in enumerate(data['stations']):
         q=p[i];x=q['x'];lo,hi=q['members'][0],q['members'][-1]
         upper=(i%2==0)
@@ -103,7 +113,7 @@ def render_career_gallery_compose(repo_root,config,rows):
         anchor=outer_min-40 if upper else outer_max+40
         ax.plot([x,x],[lo-15 if upper else hi+15,anchor+6 if upper else anchor-6],color='#B4BDC5',lw=.65,zorder=0)
         # Longer titles use two or three short horizontal lines.
-        title='\n'.join(textwrap.wrap(s['film_title'],width=22,break_long_words=False,break_on_hyphens=False))
+        title=breaks.get(s['film_title'],'\n'.join(textwrap.wrap(s['film_title'],width=22,break_long_words=False,break_on_hyphens=False)))
         label_texts.append(label(x,anchor,title+'\n'+str(s['release_year']),
                                  fontsize=10.0,weight='medium',ha='center',
                                  va='bottom' if upper else 'top',linespacing=1.06))
