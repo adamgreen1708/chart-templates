@@ -25,3 +25,6 @@ With viewer feedback on angled labels, this separate print edition uses horizont
 
 ## Composed gallery print
 The force-directed version was not an editorial success. Replaced the freeform grid with three intentionally positioned, continuous route bands, two nested turns and horizontal film labels close to their interchanges. First two breaks selected after Moonraker and Casino Royale; preserves all 54 real shared-film stations and 18 actor sequences. Geometry validates every segment as horizontal, vertical or 45 degrees. Previous exploratory outputs retained.
+
+## Gallery print typography and interchange padding
+All 25 official Eon titles from https://www.007.com/the-films/ match the existing 54 shared-film stations; data/official_bond_stations.csv records the source, film IDs and years. Official entries use bold, larger dark labels; other films remain regular, muted and readable. Enlarged white interchanges retain the same members, and actual rendered extents verify all 147 initials fit with clear padding. No station geometry, career credits or series membership changed.

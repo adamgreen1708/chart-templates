@@ -5,6 +5,7 @@ stations and co-credits feed the map. Routes follow successive credited films,
 with continuous nested turns linking the deliberately selected bands.
 """
 import json
+import csv
 from pathlib import Path
 import textwrap
 import numpy as np
@@ -77,6 +78,12 @@ def render_career_gallery_compose(repo_root,config,rows):
     from PIL import Image
     root=Path(repo_root);data=json.loads((root/config['layout_file']).read_text(encoding='utf8'))
     assert {r['film_id'] for r in rows}=={s['film_id'] for s in data['stations']}
+    with (root/config['bond_station_file']).open(newline='',encoding='utf8') as f:
+        bond_rows=list(csv.DictReader(f))
+    bond_ids={r['film_id'] for r in bond_rows}
+    station_index={r['film_id']:r for r in data['stations']}
+    assert len(bond_ids)==len(bond_rows)==25 and bond_ids<=set(station_index)
+    assert all(r['film_title']==station_index[r['film_id']]['film_title'] and int(r['release_year'])==station_index[r['film_id']]['release_year'] and r['source_url']=='https://www.007.com/the-films/' for r in bond_rows)
     p,paths,centres,W,H=compose(data)
     bg='#F3F4F6'; ink='#171B20';muted='#53606B'
     fig=plt.figure(figsize=(22,22*H/W),facecolor=bg)
@@ -87,7 +94,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     label(150,272,'18 Bond cast members  ·  54 shared films  ·  147 co-credits',fontsize=15,va='top')
     label(W-150,116,'1948–2021',fontsize=28,weight='bold',ha='right',va='top')
     label(W-150,252,'CAREER CONNECTIONS  /  GALLERY EDITION',fontsize=11,ha='right',color=muted,va='top')
-    label(150,361,'Follow the colour of an actor through the films they share. Change routes only at a white interchange.',
+    label(150,361,'Follow an actor’s colour. Change routes at a white interchange. Bold titles mark official Bond films.',
           color=muted,fontsize=11.1,va='top')
     codes={a['name']:a['code'] for a in data['actors']}
     # For every film, choose a horizontal label above/below alternating.
@@ -111,11 +118,13 @@ def render_career_gallery_compose(repo_root,config,rows):
         near=[p[j] for j in (i-1,i,i+1) if 0<=j<len(p) and p[j]['band']==q['band']]
         outer_min=min(min(z['lanes'].values()) for z in near);outer_max=max(max(z['lanes'].values()) for z in near)
         anchor=outer_min-40 if upper else outer_max+40
-        ax.plot([x,x],[lo-15 if upper else hi+15,anchor+6 if upper else anchor-6],color='#B4BDC5',lw=.65,zorder=0)
+        ax.plot([x,x],[lo-21 if upper else hi+21,anchor+6 if upper else anchor-6],color='#B4BDC5',lw=.65,zorder=0)
         # Longer titles use two or three short horizontal lines.
         title=breaks.get(s['film_title'],'\n'.join(textwrap.wrap(s['film_title'],width=22,break_long_words=False,break_on_hyphens=False)))
         label_texts.append(label(x,anchor,title+'\n'+str(s['release_year']),
-                                 fontsize=10.0,weight='medium',ha='center',
+                                 fontsize=10.7 if s['film_id'] in bond_ids else 10.0,
+                                 weight='bold' if s['film_id'] in bond_ids else 'normal',
+                                 color=ink if s['film_id'] in bond_ids else muted,ha='center',
                                  va='bottom' if upper else 'top',linespacing=1.06))
     # Draw continuous coloured rails over the light label connectors.
     for a in data['actors']:
@@ -123,14 +132,15 @@ def render_career_gallery_compose(repo_root,config,rows):
         line,=ax.plot([q[0] for q in pts],[q[1] for q in pts],color=a['color'],
                      lw=3.6,solid_capstyle='round',solid_joinstyle='round',zorder=2)
         line.set_path_effects([pe.Stroke(linewidth=5.0,foreground=bg),pe.Normal()])
+    code_texts=[]
     for i,s in enumerate(data['stations']):
         q=p[i];x=q['x'];lo,hi=q['members'][0],q['members'][-1]
-        ax.add_patch(FancyBboxPatch((x-19,lo-15),38,hi-lo+30,
-                                  boxstyle='round,pad=0,rounding_size=15',
+        ax.add_patch(FancyBboxPatch((x-32,lo-21),64,hi-lo+42,
+                                  boxstyle='round,pad=0,rounding_size=17',
                                   facecolor='white',edgecolor=ink,lw=1.15,zorder=5))
         for n in s['actors']:
-            label(x,q['lanes'][n],codes[n],fontsize=6.7,weight='bold',
-                  va='center',ha='center',zorder=6)
+            code_texts.append((label(x,q['lanes'][n],codes[n],fontsize=6.7,weight='bold',
+                  va='center',ha='center',zorder=6),x,lo,hi))
 
     # Direction annotations fit between the three deliberate route bands, not
     # over the actor lines or film names. Dates in the labels carry chronology.
@@ -140,9 +150,16 @@ def render_career_gallery_compose(repo_root,config,rows):
         ax.plot([x,x+72],[y,y],color=a['color'],lw=4.15,solid_capstyle='round')
         label(x+90,y,f"{a['code']}  {a['name']}",fontsize=11.3,va='center')
     label(150,H-33,'Adam Green  /  coffeetableviz',fontsize=10.2,va='center',weight='medium')
-    label(W-150,H-33,'Wikidata + corroborating cast listings  ·  selected cohort; film order, not elapsed time',fontsize=9.1,color=muted,ha='right',va='center')
+    label(W-150,H-33,'Wikidata + cast listings; official films: 007.com  ·  selected cohort; film order, not elapsed time',fontsize=9.1,color=muted,ha='right',va='center')
 
     fig.canvas.draw();renderer=fig.canvas.get_renderer();inv=ax.transData.inverted()
+    # Check camera-ready text extents, including every two-letter code, at the
+    # actual output backend. At least 5 schematic units of side padding and 4
+    # vertically; use an interior rectangle to keep text off rounded corners.
+    assert len(code_texts)==data['counts']['credits']==147
+    for t,x,lo,hi in code_texts:
+        bb=t.get_window_extent(renderer);x0,y1=inv.transform((bb.x0,bb.y0));x1,y0=inv.transform((bb.x1,bb.y1))
+        assert x0>=x-27 and x1<=x+27 and y0>=lo-17 and y1<=hi+17,(t.get_text(),x0,x1,y0,y1)
     boxes=[]
     for t in label_texts:
         bb=t.get_window_extent(renderer);x0,y1=inv.transform((bb.x0,bb.y0));x1,y0=inv.transform((bb.x1,bb.y1))
@@ -157,5 +174,5 @@ def render_career_gallery_compose(repo_root,config,rows):
     with Image.open(output) as im:
         for w in (1600,390,320):
             im.convert('RGB').resize((w,round(im.height*w/im.width)),Image.Resampling.LANCZOS).save(output.with_name(f'qa_{w}_{output.name}'))
-    print('Composed print QA',len(p),'stations',len(paths),'actor paths, two continuous folds')
+    print('Composed print QA',len(p),'stations',len(paths),'actor paths, two continuous folds,',len(bond_ids),'official Bond labels,',len(code_texts),'padded actor codes')
     return output
