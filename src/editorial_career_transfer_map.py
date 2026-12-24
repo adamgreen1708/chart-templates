@@ -3,6 +3,9 @@ import json, textwrap
 from pathlib import Path
 
 def render_career_transfer_map(repo_root,config,rows):
+    if config.get("layout_variant") == "gallery_landscape":
+        from editorial_career_gallery import render_career_gallery
+        return render_career_gallery(repo_root, config, rows)
     import matplotlib.pyplot as plt
     import matplotlib.patheffects as pe
     from matplotlib.patches import FancyBboxPatch

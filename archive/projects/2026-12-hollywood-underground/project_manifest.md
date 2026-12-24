@@ -16,3 +16,6 @@ Shared stations count only the selected cohort, not full casts, and co-credit is
 
 ## Design and QA
 Chronological metro strip with 45-degree bends and grouped true participants in white station capsules. Unmarked crossings are not interchanges. Spacing schematic by year and title. 18 distinct colours selected for perceptual separation with at least 3.15:1 contrast against the background; unique two-letter actor codes at all interchanges, retained for continuing actors. One long map and interactive explorer share the deterministic layout. Actor selection exposes the qualifying Bond film, source link, and wider source-listed career. Render only in existing GitHub archived-project workflow; full-size and exact mobile width visual inspections, plus Chrome interactions at 1280, 390, 320 pixels. Private owner-only preview hosts exact GitHub-generated HTML, no public site changes.
+
+## Gallery landscape edition
+Review-only 1.76:1 gallery print. Rigid rotation of the same verified octilinear network, colour and route codes unchanged; every film title and year retained with alternating direct labels and thin neutral reference leaders. One high-resolution PNG plus a vector PDF, both generated through the existing archived-project CI renderer; original vertical image and private explorer remain intact. No publish asset mapping.
