@@ -104,13 +104,9 @@ def render_career_gallery_compose(repo_root,config,rows):
         ax.plot([x,x],[lo-15 if upper else hi+15,anchor+6 if upper else anchor-6],color='#B4BDC5',lw=.65,zorder=0)
         # Longer titles use two or three short horizontal lines.
         title='\n'.join(textwrap.wrap(s['film_title'],width=22,break_long_words=False,break_on_hyphens=False))
-        nlines=title.count('\n')+1
-        if upper:
-            label_texts.append(label(x,anchor-29,title,fontsize=10.25,weight='medium',ha='center',va='bottom',linespacing=1.04))
-            label_texts.append(label(x,anchor,str(s['release_year']),fontsize=8.4,ha='center',va='bottom',color=muted))
-        else:
-            label_texts.append(label(x,anchor,title,fontsize=10.25,weight='medium',ha='center',va='top',linespacing=1.04))
-            label_texts.append(label(x,anchor+nlines*34+4,str(s['release_year']),fontsize=8.4,ha='center',va='top',color=muted))
+        label_texts.append(label(x,anchor,title+'\n'+str(s['release_year']),
+                                 fontsize=10.0,weight='medium',ha='center',
+                                 va='bottom' if upper else 'top',linespacing=1.06))
     # Draw continuous coloured rails over the light label connectors.
     for a in data['actors']:
         pts=paths[a['name']]

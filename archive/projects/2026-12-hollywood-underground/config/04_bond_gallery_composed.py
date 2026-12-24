@@ -1,3 +1,4 @@
+# Keep film title and year together in one horizontal label.
 CHART_CONFIG = {
     "chart_type": "career_transfer_map",
     "layout_variant": "gallery_composed",
