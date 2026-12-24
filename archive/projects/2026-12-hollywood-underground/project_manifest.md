@@ -22,3 +22,6 @@ Review-only 1.76:1 gallery print. Rigid rotation of the same verified octilinear
 
 ## Two-dimensional gallery schematic
 With viewer feedback on angled labels, this separate print edition uses horizontal film names and a weighted network layout, not a time axis. Every actor route follows its successive shared-film credits (129 actor edges, 82 bundled film pairs). Octilinear connections route around all film titles; non-station crossings carry no interchange meaning. Reference colour codes and 54 station names retained.
+
+## Composed gallery print
+The force-directed version was not an editorial success. Replaced the freeform grid with three intentionally positioned, continuous route bands, two nested turns and horizontal film labels close to their interchanges. First two breaks selected after Moonraker and Casino Royale; preserves all 54 real shared-film stations and 18 actor sequences. Geometry validates every segment as horizontal, vertical or 45 degrees. Previous exploratory outputs retained.
