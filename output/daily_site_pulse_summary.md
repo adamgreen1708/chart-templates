@@ -1,9 +1,9 @@
-# Coffeetableviz Daily Pulse — 22 December 2026
+# Coffeetableviz Daily Pulse — 23 December 2026
 
-- **Visits:** 3
-- **7-day context:** 110% above prior 7-day daily average (1.4)
-- **Top pages:** Premier League 2026–27 — the season unfolded (1), Resources (1), Home (1)
-- **Top referrer:** Direct / unknown — 1 visits
-- **Observation:** A noticeably busier day than the seven-day baseline.
+- **Visits:** 0
+- **7-day context:** 100% below prior 7-day daily average (1.4)
+- **Top pages:** No page visits
+- **Top referrer:** No referrer recorded — 0 visits
+- **Observation:** A noticeably quieter day than the seven-day baseline.
 
 Latest image: `output/daily_site_pulse.png`
