@@ -75,7 +75,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     import matplotlib.pyplot as plt
     import matplotlib.patheffects as pe
     from matplotlib.patches import FancyBboxPatch
-    from PIL import Image
+    from PIL import Image, ImageChops
     root=Path(repo_root);data=json.loads((root/config['layout_file']).read_text(encoding='utf8'))
     assert {r['film_id'] for r in rows}=={s['film_id'] for s in data['stations']}
     with (root/config['bond_station_file']).open(newline='',encoding='utf8') as f:
@@ -98,8 +98,20 @@ def render_career_gallery_compose(repo_root,config,rows):
     assert len(legend)==len(actor_index)==18
     p,paths,centres,W,H=compose(data)
     bg='#F3F4F6'; ink='#171B20';muted='#53606B'
-    fig=plt.figure(figsize=(22,22*H/W),facecolor=bg)
-    ax=fig.add_axes([0,0,1,1]);ax.set(xlim=(0,W),ylim=(H,0),aspect='equal');ax.axis('off')
+    # Extend the canvas, rather than squeezing the network or changing its
+    # label/font geometry. Matching pale paper yields an uninterrupted margin.
+    # A-series landscape proportions allow framing/printing without cropping.
+    side=float(config.get('gallery_outer_margin',0))
+    paper_ratio=float(config.get('gallery_paper_aspect',W/H))
+    bottom_extra=float(config.get('gallery_bottom_extra',0))
+    outer_w=W+2*side
+    outer_h=outer_w/paper_ratio
+    top=(outer_h-H-bottom_extra)/2
+    bottom=top+bottom_extra
+    assert side>=0 and top>=0 and bottom>=0
+    fig=plt.figure(figsize=(22*outer_w/W,22*outer_h/W),facecolor=bg)
+    ax=fig.add_axes([side/outer_w,bottom/outer_h,W/outer_w,H/outer_h])
+    ax.set(xlim=(0,W),ylim=(H,0),aspect='equal');ax.axis('off')
     def label(x,y,s,**kw):
         return ax.text(x,y,s,color=kw.pop('color',ink),**kw)
     label(150,100,'THE BOND UNDERGROUND',fontsize=42,weight='bold',va='top')
@@ -199,6 +211,20 @@ def render_career_gallery_compose(repo_root,config,rows):
         fig.savefig(output.with_suffix('.pdf'),facecolor=bg,metadata={'Title':'The Bond Underground | Composed gallery edition','Author':'Adam Green / coffeetableviz'})
     plt.close(fig)
     with Image.open(output) as im:
+        rgb=im.convert('RGB')
+        assert abs(im.width/im.height-paper_ratio)<.001
+        if side:
+            # The actual output must have clean, uninterrupted margins in the
+            # same background colour (no marks, labels, crop or edge clipping).
+            px_l=int(side/outer_w*rgb.width)-2
+            px_t=int(top/outer_h*rgb.height)-2
+            px_b=int(bottom/outer_h*rgb.height)-2
+            strips=[(0,0,px_l,rgb.height),(rgb.width-px_l,0,rgb.width,rgb.height),
+                    (0,0,rgb.width,px_t),(0,rgb.height-px_b,rgb.width,rgb.height)]
+            for box in strips:
+                patch=rgb.crop(box)
+                assert ImageChops.difference(patch,Image.new('RGB',patch.size,bg)).getbbox() is None,('margin not blank',box)
+            print('Gallery margin QA:',{'canvas_px':rgb.size,'blank_side_px':px_l,'blank_top_px':px_t,'blank_bottom_px':px_b})
         for w in (1600,390,320):
             im.convert('RGB').resize((w,round(im.height*w/im.width)),Image.Resampling.LANCZOS).save(output.with_name(f'qa_{w}_{output.name}'))
     print('Key order:',[(a['name'],first_bond_year[a['name']]) for a in legend])

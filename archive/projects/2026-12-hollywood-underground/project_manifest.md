@@ -31,3 +31,6 @@ All 25 official Eon titles from https://www.007.com/the-films/ match the existin
 
 ## Actor key hierarchy
 The six actors who played 007 appear first, ordered by first official Bond feature (https://www.007.com/007-first-and-last). The 12 selected supporting cast are ordered by first mapped official Bond film year, surname to break ties. Bold names and larger bold dark junction initials identify the six Bond leads, regular supporting initials remain readable. The station codes retain the actual line positions, unchanged route topology/colours. CI tests padding for all 147 codes and label overlap for the organised key.
+
+## Gallery paper margins
+Adam approved the visual direction and requested gallery-like white space around the edges. The refined design uses an enlarged uninterrupted light-grey paper canvas in landscape A-series aspect (841:594); 250 units extra at both sides and optically balanced top/bottom margins. Original artwork geometry, type sizes, colours, key and station layout remain unchanged. CI validates all four blank raster margin strips and retained label/padding checks.
