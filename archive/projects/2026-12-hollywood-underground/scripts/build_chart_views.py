@@ -1,5 +1,5 @@
-"""Validate data and compute a deterministic transfer map; emit the interactive draft in CI."""
-import csv, json, argparse, html
+"""Validate data and compute deterministic transfer-map geometry for the static gallery release."""
+import csv, json, argparse
 from pathlib import Path
 P=Path(__file__).resolve().parents[1]
 def read(name):
@@ -76,12 +76,4 @@ if __name__=='__main__':
     data=prepare();print(json.dumps(data['counts']), 'map_height',data['map_height'])
     if not args.check_only:
         (P/'data'/'network_layout.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
-        out=P/'output';out.mkdir(exist_ok=True)
-        template=(P/'interactive'/'template.html').read_text(encoding='utf8')
-        safe=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-        (out/'hollywood_underground.html').write_text(template.replace('/*__NETWORK_DATA__*/',safe),encoding='utf8')
-
-        from test_interactive import check_explorer
-        qa=check_explorer(out/'hollywood_underground.html')
-        (out/'interactive_qa.json').write_text(json.dumps(qa,indent=2),encoding='utf8')
-        print('Interactive QA:',json.dumps(qa))
+        # The interactive prototype remains at its earlier draft commit; the\n        # static release neither builds nor ships a runnable explorer.\n

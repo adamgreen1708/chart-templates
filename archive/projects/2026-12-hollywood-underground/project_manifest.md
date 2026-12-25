@@ -40,3 +40,6 @@ Adam proposed black for the six 007 leads, freeing up colour for a refined suppo
 
 ## Cinema poster palette
 Following a side-by-side thin-stroke swatch review, Adam selected C (Cinema poster). Exact 12 chosen supporting colours are assigned to minimise perceptual similarity across neighbouring lanes and nested folds, retaining the six near-black Bond leads and their bold initials. Every supporting route has at least 3.15:1 contrast against the paper; all original geometry, margins, labels, data and interactive colours remain unchanged. This improves standard-vision colour separation, not a universal colour-vision guarantee. The two-letter codes remain essential.
+
+## Static release scope
+The gallery launch includes the approved print, frozen data, static renderer and static exploratory outputs. The interactive prototype and browser test are preserved in the pre-launch draft commit 39e750fc6a2603ab17c9d06d798acd00cfac517d; this release tree does not ship or regenerate the runnable HTML or its template. The existing owner-only review site's access is unchanged. No new public interactive exhibit is launched.
