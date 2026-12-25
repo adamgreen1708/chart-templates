@@ -34,3 +34,6 @@ The six actors who played 007 appear first, ordered by first official Bond featu
 
 ## Gallery paper margins
 Adam approved the visual direction and requested gallery-like white space around the edges. The refined design uses an enlarged uninterrupted light-grey paper canvas in landscape A-series aspect (841:594); 250 units extra at both sides and optically balanced top/bottom margins. Original artwork geometry, type sizes, colours, key and station layout remain unchanged. CI validates all four blank raster margin strips and retained label/padding checks.
+
+## Gallery palette refinement
+Adam proposed black for the six 007 leads, freeing up colour for a refined supporting palette. The composed poster config now uses near-black (#111111) for all six lead routes and twelve distinct restrained earth/heritage colours for supporting actors. Palette assignment prioritises perceptual separation among neighbouring/overlapping cast routes; each line exceeds 3.35:1 contrast against the paper background and the original two-letter station codes and bold Bond initials retain unique identities. Legend uses the exact route colours. No layout, data or base interactive palette changed.

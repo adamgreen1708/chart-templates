@@ -98,6 +98,20 @@ def render_career_gallery_compose(repo_root,config,rows):
     assert len(legend)==len(actor_index)==18
     p,paths,centres,W,H=compose(data)
     bg='#F3F4F6'; ink='#171B20';muted='#53606B'
+    # Gallery-only colour override: keep the base interactive data palette
+    # uniquely coloured. Black unifies the six leads, not their identities.
+    gallery_palette=config['gallery_route_palette']
+    actor_codes={a['name']:a['code'] for a in data['actors']}
+    assert set(gallery_palette)==set(actor_codes.values())
+    route_colour={n:gallery_palette[c] for n,c in actor_codes.items()}
+    assert {route_colour[n] for n in lead_names}=={'#111111'}
+    assert len({route_colour[n] for n in supports})==12 and all(route_colour[n]!='#111111' for n in supports)
+    def luminance(h):
+        a=np.array([int(h[i:i+2],16)/255 for i in (1,3,5)])
+        return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.2126,.7152,.0722])
+    route_contrast={n:(luminance(bg)+.05)/(luminance(c)+.05) for n,c in route_colour.items()}
+    assert min(route_contrast.values())>=3.35
+    print('Gallery palette QA: six black leads, twelve distinct supporting colours; min contrast',round(min(route_contrast.values()),2))
     # Extend the canvas, rather than squeezing the network or changing its
     # label/font geometry. Matching pale paper yields an uninterrupted margin.
     # A-series landscape proportions allow framing/printing without cropping.
@@ -118,7 +132,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     label(150,272,'18 Bond cast members  ·  54 shared films  ·  147 co-credits',fontsize=15,va='top')
     label(W-150,116,'1948–2021',fontsize=28,weight='bold',ha='right',va='top')
     label(W-150,252,'CAREER CONNECTIONS  /  GALLERY EDITION',fontsize=11,ha='right',color=muted,va='top')
-    label(150,361,'Follow an actor’s colour; change at a white interchange. Bold titles = official Bond films. Bold initials = actors who played 007.',
+    label(150,361,'Black routes and bold initials = actors who played 007. Coloured routes = supporting cast. Change lines at white interchanges. Bold titles = official Bond films.',
           color=muted,fontsize=11.1,va='top')
     codes={a['name']:a['code'] for a in data['actors']}
     # For every film, choose a horizontal label above/below alternating.
@@ -153,7 +167,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     # Draw continuous coloured rails over the light label connectors.
     for a in data['actors']:
         pts=paths[a['name']]
-        line,=ax.plot([q[0] for q in pts],[q[1] for q in pts],color=a['color'],
+        line,=ax.plot([q[0] for q in pts],[q[1] for q in pts],color=route_colour[a['name']],
                      lw=3.6,solid_capstyle='round',solid_joinstyle='round',zorder=2)
         line.set_path_effects([pe.Stroke(linewidth=5.0,foreground=bg),pe.Normal()])
     code_texts=[]
@@ -178,7 +192,7 @@ def render_career_gallery_compose(repo_root,config,rows):
     key_texts.append(label(150,3192,'SUPPORTING\nCAST',fontsize=10.1,color=muted,va='center',linespacing=1.03))
     for i,a in enumerate(legend):
         c,r=i%6,i//6;x=490+c*(W-640)/6;y=3104+r*60
-        ax.plot([x,x+62],[y,y],color=a['color'],lw=4.15,solid_capstyle='round')
+        ax.plot([x,x+62],[y,y],color=route_colour[a['name']],lw=4.15,solid_capstyle='round')
         key_texts.append(label(x+78,y,f"{a['code']}  {a['name']}",fontsize=10.75,
                                weight='bold' if r==0 else 'normal',color=ink if r==0 else muted,va='center'))
     label(150,H-33,'Adam Green  /  coffeetableviz',fontsize=10.2,va='center',weight='medium')
