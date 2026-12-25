@@ -110,7 +110,7 @@ def render_career_gallery_compose(repo_root,config,rows):
         a=np.array([int(h[i:i+2],16)/255 for i in (1,3,5)])
         return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.2126,.7152,.0722])
     route_contrast={n:(luminance(bg)+.05)/(luminance(c)+.05) for n,c in route_colour.items()}
-    assert min(route_contrast.values())>=3.35
+    assert min(route_contrast.values())>=float(config.get("gallery_min_route_contrast",3.35))
     print('Gallery palette QA: six black leads, twelve distinct supporting colours; min contrast',round(min(route_contrast.values()),2))
     # Extend the canvas, rather than squeezing the network or changing its
     # label/font geometry. Matching pale paper yields an uninterrupted margin.

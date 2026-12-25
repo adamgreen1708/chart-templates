@@ -37,3 +37,6 @@ Adam approved the visual direction and requested gallery-like white space around
 
 ## Gallery palette refinement
 Adam proposed black for the six 007 leads, freeing up colour for a refined supporting palette. The composed poster config now uses near-black (#111111) for all six lead routes and twelve distinct restrained earth/heritage colours for supporting actors. Palette assignment prioritises perceptual separation among neighbouring/overlapping cast routes; each line exceeds 3.35:1 contrast against the paper background and the original two-letter station codes and bold Bond initials retain unique identities. Legend uses the exact route colours. No layout, data or base interactive palette changed.
+
+## Cinema poster palette
+Following a side-by-side thin-stroke swatch review, Adam selected C (Cinema poster). Exact 12 chosen supporting colours are assigned to minimise perceptual similarity across neighbouring lanes and nested folds, retaining the six near-black Bond leads and their bold initials. Every supporting route has at least 3.15:1 contrast against the paper; all original geometry, margins, labels, data and interactive colours remain unchanged. This improves standard-vision colour separation, not a universal colour-vision guarantee. The two-letter codes remain essential.
