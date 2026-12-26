@@ -1,7 +1,7 @@
-# Coffeetableviz Daily Pulse — 24 December 2026
+# Coffeetableviz Daily Pulse — 25 December 2026
 
 - **Visits:** 0
-- **7-day context:** 100% below prior 7-day daily average (1.4)
+- **7-day context:** 100% below prior 7-day daily average (0.4)
 - **Top pages:** No page visits
 - **Top referrer:** No referrer recorded — 0 visits
 - **Observation:** A noticeably quieter day than the seven-day baseline.
