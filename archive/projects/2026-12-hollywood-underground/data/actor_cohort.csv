@@ -1,0 +1,19 @@
+actor_id,name,code,color,source_url,bond_film_id,bond_film,bond_source_url
+Q4573,Sean Connery,SC,#0000A8,https://www.wikidata.org/wiki/Q4573,Q102754,Dr. No (1962),https://catalog.afi.com/Film/22934-dr-no
+Q323452,Bernard Lee,BL,#582000,https://www.wikidata.org/wiki/Q323452,Q102754,Dr. No (1962),https://catalog.afi.com/Film/22934-dr-no
+Q232860,Lois Maxwell,LM,#E800F8,https://www.wikidata.org/wiki/Q232860,Q102754,Dr. No (1962),https://catalog.afi.com/Film/22934-dr-no
+Q29092,Desmond Llewelyn,DL,#00A000,https://www.wikidata.org/wiki/Q29092,Q106571,From Russia with Love (1963),https://www.007magazine.co.uk/news_frwl60.htm
+Q205599,George Lazenby,GL,#5850A8,https://www.wikidata.org/wiki/Q205599,Q107894,On Her Majesty's Secret Service (1969),https://catalog.afi.com/Film/22372-ON-HER-MAJESTYS-SECRET-SERVICE
+Q134333,Roger Moore,RM,#1888F8,https://www.wikidata.org/wiki/Q134333,Q309289,The Man with the Golden Gun (1974),https://catalog.afi.com/Catalog/MovieDetails/67616
+Q180338,Christopher Lee,CL,#004800,https://www.wikidata.org/wiki/Q180338,Q309289,The Man with the Golden Gun (1974),https://catalog.afi.com/Catalog/MovieDetails/67616
+Q191104,Sean Bean,SB,#B01000,https://www.wikidata.org/wiki/Q191104,Q19089,GoldenEye (1995),https://parkcircus.com/film/101304-Goldeneye
+Q41233,Timothy Dalton,TD,#9878A8,https://www.wikidata.org/wiki/Q41233,Q272064,The Living Daylights (1987),https://catalog.afi.com/Film/57711-THE-LIVINGDAYLIGHTS
+Q81520,Pierce Brosnan,PB,#003858,https://www.wikidata.org/wiki/Q81520,Q19089,GoldenEye (1995),https://parkcircus.com/film/101304-Goldeneye
+Q296008,Robbie Coltrane,RC,#8000F0,https://www.wikidata.org/wiki/Q296008,Q19089,GoldenEye (1995),https://parkcircus.com/film/101304-Goldeneye
+Q28054,Judi Dench,JD,#F82040,https://www.wikidata.org/wiki/Q28054,Q19089,GoldenEye (1995),https://parkcircus.com/film/101304-Goldeneye
+Q4547,Daniel Craig,DC,#0038F8,https://www.wikidata.org/wiki/Q4547,Q151904,Casino Royale (2006),https://www.007.com/the-films/casino-royale
+Q28493,Ralph Fiennes,RF,#C87000,https://www.wikidata.org/wiki/Q28493,Q18602670,Spectre (2015),https://filmsandfestivals.britishcouncil.org/index.php/projects/spectre
+Q191644,Eva Green,EG,#C82090,https://www.wikidata.org/wiki/Q191644,Q151904,Casino Royale (2006),https://www.007.com/the-films/casino-royale
+Q294647,Mads Mikkelsen,MM,#006868,https://www.wikidata.org/wiki/Q294647,Q151904,Casino Royale (2006),https://www.007.com/the-films/casino-royale
+Q76819,Christoph Waltz,CW,#680078,https://www.wikidata.org/wiki/Q76819,Q18602670,Spectre (2015),https://filmsandfestivals.britishcouncil.org/index.php/projects/spectre
+Q342617,Ben Whishaw,BW,#0898A0,https://www.wikidata.org/wiki/Q342617,Q18602670,Spectre (2015),https://filmsandfestivals.britishcouncil.org/index.php/projects/spectre

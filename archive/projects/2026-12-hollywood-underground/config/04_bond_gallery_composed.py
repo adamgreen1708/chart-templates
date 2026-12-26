@@ -1,0 +1,30 @@
+# Hand-set long film title breaks to avoid orphan words or numbers.
+# Keep film title and year together in one horizontal label.
+CHART_CONFIG = {
+    "chart_type": "career_transfer_map",
+    "layout_variant": "gallery_composed",
+    "data_format": "long",
+    "bond_station_file": "archive/projects/2026-12-hollywood-underground/data/official_bond_stations.csv",
+    "data_file": "archive/projects/2026-12-hollywood-underground/data/shared_film_stations.csv",
+    "layout_file": "archive/projects/2026-12-hollywood-underground/data/network_layout.json",
+    "output_file": "archive/projects/2026-12-hollywood-underground/output/bond_underground_gallery_composed.png",
+    "title": "The Bond Underground",
+    "subtitle": "18 Bond cast members • 54 shared films • 147 co-credits",
+    "bond_actor_order": ["Sean Connery", "George Lazenby", "Roger Moore", "Timothy Dalton", "Pierce Brosnan", "Daniel Craig"],
+    "bond_actor_order_source": "https://www.007.com/007-first-and-last",
+    "gallery_route_palette": {
+        "SC": "#111111", "GL": "#111111", "RM": "#111111",
+        "TD": "#111111", "PB": "#111111", "DC": "#111111",
+        "BL": "#D04828", "LM": "#005070", "DL": "#1098A0",
+        "CL": "#C058B8", "SB": "#006000", "RC": "#A00840",
+        "JD": "#089030", "EG": "#6830A0", "MM": "#684010",
+        "RF": "#5870E0", "BW": "#A08010", "CW": "#786870",
+    },
+    "gallery_min_route_contrast": 3.15,
+    "gallery_outer_margin": 250,
+    "gallery_paper_aspect": 841 / 594,
+    "gallery_bottom_extra": 67,
+    "render_profile": "standard",
+    "dpi": 240,
+    "source_text": "Wikidata + corroborating cast listings; provisional career coverage.",
+}
