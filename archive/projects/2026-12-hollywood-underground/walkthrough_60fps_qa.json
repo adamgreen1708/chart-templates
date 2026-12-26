@@ -1,0 +1,37 @@
+{
+  "artwork_sha256": "75782a265f59cf10310d265a31810cb0b4e27f1014aa690f457f8c7a27e7c1c1",
+  "backdrop_sha256": "39536b721e7e4843a3681f93933cf7f57c29ce9c0be7c15da284aa1090e4d690",
+  "video_sha256": "bc936d03a6c2f2b9c7ffaa7d6ee5ee19af5690145286fc68dc617ab7ec26c63e",
+  "gallery_preview_sha256": "52bcfdf10b4f5de598e4ac1d539794e278dd9a452b2649a084021f556a391805",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "r_frame_rate": "60/1",
+        "nb_read_frames": "1560"
+      }
+    ],
+    "format": {
+      "duration": "26.000000"
+    }
+  },
+  "identical_adjacent_source_frames": 0,
+  "periodic_position_velocity_acceleration": true,
+  "native_fps": 60,
+  "camera_screen_pan_px_per_frame_p95": 10.332461364317082,
+  "exact_artwork_pixels_before_camera_sampling": true,
+  "gallery": "Original Interwoven white-wall/oak-floor gallery with mount adapted to the exact Bond print aspect ratio; simulated camera; no audio.",
+  "decoded_frames": 1560,
+  "uniform_pts_steps": true,
+  "identical_adjacent_decoded_frames": 0,
+  "video_bytes": 17060729,
+  "old_camera_screen_pan_px_per_frame_p95": 20.988395682307832,
+  "old_peak_camera_pan_px_per_frame": 23.5187067319358,
+  "new_peak_camera_pan_px_per_frame": 12.183061756252869,
+  "old_video_bitrate_bps": 1508881,
+  "new_video_bitrate_bps": 5243753
+}
