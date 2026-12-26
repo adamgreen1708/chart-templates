@@ -7,11 +7,13 @@ author: Adam Green
 category: Culture
 description: "18 Bond cast members, 54 shared films and one map inspired by the London Underground. The connections go rather further than 007."
 read_time: "3 minute read"
-card_image: /assets/gallery/bond-underground/artwork.png
-social_image: /assets/gallery/bond-underground/artwork.png
+card_image: /assets/gallery/bond-underground/gallery.jpg
+social_image: /assets/gallery/bond-underground/gallery.jpg
 tags: [james-bond, film, cinema, data-art, gallery, data-visualisation]
 published: true
 ---
+
+<figure class="story-chart gallery-inline"><img src="{{ '/assets/gallery/bond-underground/gallery.jpg' | relative_url }}" width="1600" height="900" alt="The Bond Underground as a framed print in the virtual gallery."></figure>
 
 The actor with the most stops on my James Bond map never played James Bond.
 
@@ -56,6 +58,8 @@ The six actors who played Bond all have black lines and bold initials. The suppo
 The stations follow film release order, winding across three bands. The spacing is schematic, not a measure of time.
 
 I wanted something that would work from across a room, but would reward a closer look.
+
+<figure class="gallery-inline"><video class="gallery-video" controls playsinline loop preload="metadata" width="1600" height="900" poster="{{ '/assets/gallery/bond-underground/gallery.jpg' | relative_url }}" aria-label="The Bond Underground gallery walkthrough"><source src="{{ '/assets/gallery/bond-underground/walkthrough.mp4' | relative_url }}" type="video/mp4"><a href="{{ '/assets/gallery/bond-underground/walkthrough.mp4' | relative_url }}">Watch the gallery walkthrough</a></video><figcaption>A 24-second simulated gallery walk, using the original approved artwork.</figcaption></figure>
 
 **[Enter The Bond Underground in The Gallery →]({{ '/gallery/bond-underground/' | relative_url }})**
 
