@@ -43,3 +43,6 @@ Following a side-by-side thin-stroke swatch review, Adam selected C (Cinema post
 
 ## Static release scope
 The gallery launch includes the approved print, frozen data, static renderer and static exploratory outputs. The interactive prototype and browser test are preserved in the pre-launch draft commit 39e750fc6a2603ab17c9d06d798acd00cfac517d; this release tree does not ship or regenerate the runnable HTML or its template. The existing owner-only review site's access is unchanged. No new public interactive exhibit is launched.
+
+
+Temporary draft-only transfer branch: assemble approved 60 fps media from two binary chunks and verify SHA256 through the existing archive workflow. Do not merge this branch; use the resulting exact blob in a focused review PR.

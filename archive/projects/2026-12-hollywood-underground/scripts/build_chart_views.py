@@ -77,3 +77,13 @@ if __name__=='__main__':
     if not args.check_only:
         (P/'data'/'network_layout.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
         # The interactive prototype remains at its earlier draft commit; the\n        # static release neither builds nor ships a runnable explorer.\n
+# Temporary draft-only transfer of Adam's approved large media file; do not merge.
+    if not args.check_only:
+        import hashlib
+        part_dir=P/'transfer'
+        destination=P/'output'/'walkthrough-60fps.mp4'
+        destination.parent.mkdir(exist_ok=True)
+        data=(part_dir/'video-part-1.bin').read_bytes()+(part_dir/'video-part-2.bin').read_bytes()
+        assert len(data)==17060729 and hashlib.sha256(data).hexdigest()=='bc936d03a6c2f2b9c7ffaa7d6ee5ee19af5690145286fc68dc617ab7ec26c63e'
+        destination.write_bytes(data)
+        print('Verified exact approved gallery video SHA256')
