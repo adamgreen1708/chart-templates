@@ -59,7 +59,7 @@ The stations follow film release order, winding across three bands. The spacing 
 
 I wanted something that would work from across a room, but would reward a closer look.
 
-<figure class="gallery-inline"><video class="gallery-video" controls playsinline loop preload="metadata" width="1600" height="900" poster="{{ '/assets/gallery/bond-underground/gallery.jpg' | relative_url }}" aria-label="The Bond Underground gallery walkthrough"><source src="{{ '/assets/gallery/bond-underground/walkthrough.mp4' | relative_url }}" type="video/mp4"><a href="{{ '/assets/gallery/bond-underground/walkthrough.mp4' | relative_url }}">Watch the gallery walkthrough</a></video><figcaption>A 24-second simulated gallery walk, using the original approved artwork.</figcaption></figure>
+<figure class="gallery-inline"><video class="gallery-video" controls playsinline loop preload="metadata" width="1600" height="900" poster="{{ '/assets/gallery/bond-underground/gallery.jpg' | relative_url }}" aria-label="The Bond Underground gallery walkthrough"><source src="{{ '/assets/gallery/bond-underground/walkthrough-60fps.mp4' | relative_url }}" type="video/mp4"><a href="{{ '/assets/gallery/bond-underground/walkthrough-60fps.mp4' | relative_url }}">Watch the gallery walkthrough</a></video><figcaption>A 26-second simulated gallery walk, using the original approved artwork.</figcaption></figure>
 
 **[Enter The Bond Underground in The Gallery →]({{ '/gallery/bond-underground/' | relative_url }})**
 
