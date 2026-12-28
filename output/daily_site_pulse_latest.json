@@ -1,72 +1,25 @@
 {
-  "report_date": "2026-12-26",
-  "visits": 10,
-  "prior_7d_avg": "0.43",
-  "pct_vs_prior_7d": "2233.3",
+  "report_date": "2026-12-27",
+  "visits": 1,
+  "prior_7d_avg": "1.86",
+  "pct_vs_prior_7d": "-46.2",
   "top_page_path": "/stories/the-bond-underground",
   "top_page_title": "The Bond Underground: Change here for Middle-earth \u00b7 coffeetableviz",
-  "top_page_visits": 3,
-  "top_referrer": "Direct / unknown",
-  "top_referrer_visits": 2,
-  "observation": "A noticeably busier day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-27T15:19:43+00:00",
+  "top_page_visits": 1,
+  "top_referrer": "www.linkedin.com",
+  "top_referrer_visits": 1,
+  "observation": "The Bond Underground: Change here for Middle-earth reached every recorded visitor.",
+  "generated_at_utc": "2026-12-28T19:00:09+00:00",
   "top_pages": [
     {
       "path_id": 139402133,
       "path": "/stories/the-bond-underground",
       "title": "The Bond Underground: Change here for Middle-earth \u00b7 coffeetableviz",
       "display": "The Bond Underground: Change here for Middle-earth",
-      "count": 3
-    },
-    {
-      "path_id": 139401833,
-      "path": "/gallery/bond-underground",
-      "title": "The Bond Underground \u00b7 coffeetableviz",
-      "display": "The Bond Underground",
-      "count": 2
-    },
-    {
-      "path_id": 109451764,
-      "path": "/",
-      "title": "coffeetableviz",
-      "display": "Home",
-      "count": 2
-    },
-    {
-      "path_id": 127149103,
-      "path": "/gallery",
-      "title": "The Gallery \u00b7 coffeetableviz",
-      "display": "The Gallery",
-      "count": 1
-    },
-    {
-      "path_id": 124906841,
-      "path": "/resources/epl-2026-27-unfolded",
-      "title": "Premier League 2026\u201327 \u2014 the season unfolded \u00b7 coffeetableviz",
-      "display": "Premier League 2026\u201327 \u2014 the season unfolded",
-      "count": 1
-    },
-    {
-      "path_id": 109453481,
-      "path": "/resources",
-      "title": "Resources \u00b7 coffeetableviz",
-      "display": "Resources",
       "count": 1
     }
   ],
   "top_referrers": [
-    {
-      "id": null,
-      "name": "Direct / unknown",
-      "count": 2,
-      "ref_scheme": "o"
-    },
-    {
-      "id": "Google",
-      "name": "Google",
-      "count": 1,
-      "ref_scheme": "g"
-    },
     {
       "id": "www.linkedin.com",
       "name": "www.linkedin.com",
