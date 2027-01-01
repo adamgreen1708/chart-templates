@@ -1,0 +1,25 @@
+name: In motion 2026 review render
+on:
+  push:
+    branches: [draft/2026-in-motion-weekend-qa]
+    paths:
+      - 'archive/projects/2026-12-in-motion/**'
+      - '.github/workflows/render-in-motion-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install cairosvg==2.7.1 Pillow==11.3.0
+          python archive/projects/2026-12-in-motion/scripts/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: in-motion-review
+          path: archive/projects/2026-12-in-motion/output/
+          if-no-files-found: error
