@@ -120,12 +120,14 @@ for d,s,pos in zip(days,sports,positions):
             el('path',g,d=f'M{p(cx,cy,r-h/2,a)} L{p(cx,cy,r+h/2,a)}',stroke=INK,stroke_width=2.5,stroke_dasharray='3 3',data_month_start=d.isoformat(),fill='none')
         direction='left' if mirror else 'right'
     manifest.append({'date':d.isoformat(),'weekend':is_weekend,'height':h,'row':row+1,'kind':kind,'direction':direction,'activities':s})
-# Place each annotation under the actual straight segment of its month.
+# Align annotations to the two editor-approved columns within their month segments.
 # Measure the complete annotation (circle, title and coloured mileage spans).
 regular=ImageFont.truetype('DejaVuSans.ttf',15)
 bold=ImageFont.truetype('DejaVuSans-Bold.ttf',15)
 heading=ImageFont.truetype('DejaVuSans-Bold.ttf',19)
 month_layout=[]
+LEFT_MONTHS={1,4,5,8,9,12}
+MONTH_TEXT_X={m:(360.0 if m in LEFT_MONTHS else 1000.0) for m in range(1,13)}
 for month in range(1,13):
     sel=[s for d,s in zip(days,sports) if d.month==month]
     n=sum(map(len,sel)); a=sum(bool(s) for s in sel)
@@ -139,11 +141,10 @@ for month in range(1,13):
     active_text=f'{a} active {"day" if a==1 else "days"}'
     parts=[f'{D["monthly_sport_miles"][sport][month-1]:.0f} mi {word}' for sport,word in [('R','run'),('C','ride')]]
     text_width=max(heading.getlength(calendar.month_name[month]),regular.getlength(active_text)+sum(regular.getlength(' · ')+bold.getlength(part) for part in parts))
-    # Center the entire label in the month's tile interval, not merely its circle.
-    width=47+text_width
-    x=(left+right-width)/2+18
+    # Fixed text anchors reproduce the editor-approved alignment exactly.
+    x=MONTH_TEXT_X[month]-29.0
     assert x-18>=left+8 and x+29+text_width<=right-8
-    month_layout.append({'month':month,'row':row+1,'segment_left':left,'segment_right':right,'label_left':x-18,'label_right':x+29+text_width,'label_center':(left+right)/2})
+    month_layout.append({'month':month,'row':row+1,'segment_left':left,'segment_right':right,'label_left':x-18,'label_right':x+29+text_width,'label_center':(x-18+x+29+text_width)/2,'text_x':x+29})
     circle(x,y-5,18,'none',stroke=INK,stroke_width=1.5)
     txt(x,y,n,18,True,INK,'middle')
     txt(x+29,y-7,calendar.month_name[month],19,True,INK)
@@ -208,6 +209,7 @@ for left,right in zip(ordered,ordered[1:]):
 labels=[e for e in root if e.tag=='text' and 'data-month' in e.attrib]
 assert len(labels)==12
 for month,label in enumerate(labels):
+    assert float(label.get('x'))==MONTH_TEXT_X[month+1]
     spans=[e for e in label if e.get('data-sport')]
     assert [(e.get('data-sport'),e.get('fill'),e.text) for e in spans]==[(sport,WEEKEND_COL[sport],f'{D["monthly_sport_miles"][sport][month]:.0f} mi {word}') for sport,word in [('R','run'),('C','ride')]]
 assert best==5
@@ -219,4 +221,4 @@ with Image.open(out/'my_2026_in_motion.png') as img:
     for width in (390,320):
         img.resize((width,round(width*H/W)),Image.Resampling.LANCZOS).save(out/f'qa_{width}.png')
 (out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'monthly_sport_miles':D['monthly_sport_miles'],'month_label_layout':month_layout,'daily_geometry':manifest},indent=2))
-print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals, streak and 12 colour-coded monthly mileage splits, 12 exact month-start dividers and 12 labels contained within their month segments.')
+print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals, streak and 12 colour-coded monthly mileage splits, 12 exact month-start dividers and 12 labels contained within their month segments and aligned to two fixed columns.')
