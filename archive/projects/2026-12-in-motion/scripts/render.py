@@ -3,7 +3,7 @@ import calendar, json, math, collections, datetime as dt
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import cairosvg
-from PIL import Image
+from PIL import Image, ImageFont
 
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'data'/'chart_data.json').read_text())
@@ -57,7 +57,7 @@ rect(0,0,W,H,BG)
 txt(64,48,'Coffeetableviz   |   2026  /  PERSONAL ACTIVITY REVIEW',16,True)
 txt(64,103,'My 2026 in motion',52,True,INK,serif=True)
 txt(65,139,f'{sum(counts.values())} runs and rides across {active} days. That’s {active/365:.0%} of the year.',23,color=INK)
-for y,s in [(72,'1 block = 1 day'),(99,'Split blocks = multiple activities'),(126,'Circled numbers = monthly activity totals')]:txt(1536,y,s,17,anchor='end')
+for y,s in [(48,'1 block = 1 day'),(74,'Split blocks = multiple activities'),(100,'Dotted lines = first day of each month'),(126,'Circled numbers = monthly activity totals')]:txt(1536,y,s,17,anchor='end')
 for x,s,label in [(65,'R','Running'),(292,'C','Cycling')]:
     rect(x,162,43,43,COL[s],rx=4);icon(root,s,x+21.5,183.5,0,1.28,False)
     txt(x+54,181,counts[s],23,True,INK)
@@ -102,7 +102,7 @@ for d,s,pos in zip(days,sports,positions):
             else:icon(g,v,x,yc,0,min(.79,(h/n-2)/24),bool(row%2))
         if d.day==1:
             xx=x-w/2 if row%2==0 else x+w/2
-            el('line',g,x1=xx,y1=y-h/2,x2=xx,y2=y+h/2,stroke=INK,stroke_width=2.5,stroke_dasharray='3 3')
+            el('line',g,x1=xx,y1=y-h/2,x2=xx,y2=y+h/2,stroke=INK,stroke_width=2.5,stroke_dasharray='3 3',data_month_start=d.isoformat())
         direction='left' if row%2 else 'right'
     else:
         cx,cy,a,b,sign=geom; r=65.5; mid=(a+b)/2
@@ -117,20 +117,38 @@ for d,s,pos in zip(days,sports,positions):
             if v==' ':circle(x,y,2.3,'#A7B6B8',g)
             else:icon(g,v,x,y,rotation,min(.79,(h/n-2)/24),mirror)
         if d.day==1:
-            el('path',g,d=f'M{p(cx,cy,r-h/2,a)} L{p(cx,cy,r+h/2,a)}',stroke=INK,stroke_width=2.5,stroke_dasharray='3 3',fill='none')
+            el('path',g,d=f'M{p(cx,cy,r-h/2,a)} L{p(cx,cy,r+h/2,a)}',stroke=INK,stroke_width=2.5,stroke_dasharray='3 3',data_month_start=d.isoformat(),fill='none')
         direction='left' if mirror else 'right'
     manifest.append({'date':d.isoformat(),'weekend':is_weekend,'height':h,'row':row+1,'kind':kind,'direction':direction,'activities':s})
-# Monthly labels retain the reviewed layout.
+# Place each annotation under the actual straight segment of its month.
+# Measure the complete annotation (circle, title and coloured mileage spans).
+regular=ImageFont.truetype('DejaVuSans.ttf',15)
+bold=ImageFont.truetype('DejaVuSans-Bold.ttf',15)
+heading=ImageFont.truetype('DejaVuSans-Bold.ttf',19)
+month_layout=[]
 for month in range(1,13):
     sel=[s for d,s in zip(days,sports) if d.month==month]
     n=sum(map(len,sel)); a=sum(bool(s) for s in sel)
-    row=(month-1)//2; y=317+row*131
-    x=([630,1145] if row%2==0 else [690,225 if row<5 else 115])[(month-1)%2]
+    straight=[pos for d,pos in zip(days,positions) if d.month==month and pos[0]=='straight']
+    assert straight
+    row=collections.Counter(pos[1] for pos in straight).most_common(1)[0][0]
+    segment=[pos for pos in straight if pos[1]==row]
+    left=min(pos[2]-pos[4]/2 for pos in segment)
+    right=max(pos[2]+pos[4]/2 for pos in segment)
+    y=317+row*131
+    active_text=f'{a} active {"day" if a==1 else "days"}'
+    parts=[f'{D["monthly_sport_miles"][sport][month-1]:.0f} mi {word}' for sport,word in [('R','run'),('C','ride')]]
+    text_width=max(heading.getlength(calendar.month_name[month]),regular.getlength(active_text)+sum(regular.getlength(' · ')+bold.getlength(part) for part in parts))
+    # Center the entire label in the month's tile interval, not merely its circle.
+    width=47+text_width
+    x=(left+right-width)/2+18
+    assert x-18>=left+8 and x+29+text_width<=right-8
+    month_layout.append({'month':month,'row':row+1,'segment_left':left,'segment_right':right,'label_left':x-18,'label_right':x+29+text_width,'label_center':(left+right)/2})
     circle(x,y-5,18,'none',stroke=INK,stroke_width=1.5)
     txt(x,y,n,18,True,INK,'middle')
     txt(x+29,y-7,calendar.month_name[month],19,True,INK)
     label=el('text',x=x+29,y=y+13,font_family='DejaVu Sans, sans-serif',font_size=15,fill=MUTED,data_month=month)
-    label.text=f'{a} active {"day" if a==1 else "days"}'
+    label.text=active_text
     for sport,word in [('R','run'),('C','ride')]:
         amount=D['monthly_sport_miles'][sport][month-1]
         sep=el('tspan',label,fill=MUTED);sep.text=' · '
@@ -167,6 +185,26 @@ for g,m,d in zip(groups,manifest,days):
     palette=WEEKEND_COL if d.weekday()>=5 else COL
     tiles=[e for e in g if e.tag in ('rect','path') and e.get('fill') in set(COL.values())|set(WEEKEND_COL.values())]
     assert [e.get('fill') for e in tiles]==[palette[v.strip()] for v in (m['activities'] or ' ')]
+# Check month dividers against dated groups and actual tile geometry.
+for d,g,pos in zip(days,groups,positions):
+    markers=[e for e in g if e.get('data-month-start')]
+    assert len(markers)==int(d.day==1)
+    if markers:
+        marker=markers[0]
+        assert marker.get('data-month-start')==d.isoformat()
+        if pos[0]=='straight':
+            _,row,cx,cy,w=pos
+            boundary=cx-w/2 if row%2==0 else cx+w/2
+            assert math.isclose(float(marker.get('x1')),boundary)
+            assert math.isclose(float(marker.get('x2')),boundary)
+        else:
+            _,row,cx,cy,a,b,sign=pos
+            assert marker.get('d')==f'M{p(cx,cy,65.5-19,a)} L{p(cx,cy,65.5+19,a)}'
+assert len(month_layout)==12
+ordered=sorted(month_layout,key=lambda m:(m['row'],m['label_left']))
+for left,right in zip(ordered,ordered[1:]):
+    if left['row']==right['row']:
+        assert left['label_right']+16<=right['label_left']
 labels=[e for e in root if e.tag=='text' and 'data-month' in e.attrib]
 assert len(labels)==12
 for month,label in enumerate(labels):
@@ -180,5 +218,5 @@ cairosvg.svg2png(url=str(svg),write_to=str(out/'my_2026_in_motion.png'),output_w
 with Image.open(out/'my_2026_in_motion.png') as img:
     for width in (390,320):
         img.resize((width,round(width*H/W)),Image.Resampling.LANCZOS).save(out/f'qa_{width}.png')
-(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'monthly_sport_miles':D['monthly_sport_miles'],'daily_geometry':manifest},indent=2))
-print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals, streak and 12 colour-coded monthly mileage splits.')
+(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'monthly_sport_miles':D['monthly_sport_miles'],'month_label_layout':month_layout,'daily_geometry':manifest},indent=2))
+print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals, streak and 12 colour-coded monthly mileage splits, 12 exact month-start dividers and 12 labels contained within their month segments.')
