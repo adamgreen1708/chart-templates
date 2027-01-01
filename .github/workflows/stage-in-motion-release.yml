@@ -1,0 +1,33 @@
+name: Stage approved In Motion publication assets
+on:
+  push:
+    branches: [draft/2026-in-motion-weekend-qa]
+    paths: ['.github/workflows/stage-in-motion-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: in-motion-review
+          run-id: 53064539553
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Stage exact approved chart
+        run: |
+          set -euo pipefail
+          echo 'fa7ac3a7ed434b3ed1ee9202aad27fbab1a5f94d78a8be9866158c97c2a2e0f2  approved/my_2026_in_motion.png' | sha256sum -c -
+          mkdir -p archive/projects/2026-12-in-motion/output site/assets/charts/2026-in-motion
+          cp approved/my_2026_in_motion.png approved/my_2026_in_motion.svg approved/qa.json archive/projects/2026-12-in-motion/output/
+          cp approved/my_2026_in_motion.png site/assets/charts/2026-in-motion/my_2026_in_motion.png
+          cmp approved/my_2026_in_motion.png site/assets/charts/2026-in-motion/my_2026_in_motion.png
+          sha256sum archive/projects/2026-12-in-motion/output/my_2026_in_motion.png archive/projects/2026-12-in-motion/output/my_2026_in_motion.svg site/assets/charts/2026-in-motion/my_2026_in_motion.png > archive/projects/2026-12-in-motion/ASSETS.sha256
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add archive/projects/2026-12-in-motion/output/ archive/projects/2026-12-in-motion/ASSETS.sha256 site/assets/charts/2026-in-motion/
+          git commit -m 'Stage exact approved 2026 activity chart from run 53064539553'
+          git push origin HEAD:refs/heads/draft/2026-in-motion-weekend-qa
