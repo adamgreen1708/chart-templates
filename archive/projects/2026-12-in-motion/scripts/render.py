@@ -21,6 +21,7 @@ assert abs(sum(D['monthly_miles'])-sum(D['sport_miles'].values()))<.00001
 assert all(set(s)<={'R','C'} for s in sports)
 BG='#F1F1EF'; INK='#172B35'; MUTED='#53656C'; LINE='#C9D1D0'
 COL={'R':'#B74250','C':'#167E8B','':'#DCE3E3'}
+WEEKEND_COL={'R':'#91343F','C':'#11636D','':'#B7C5C7'}
 W,H=1600,1100
 root=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width=str(W),height=str(H),viewBox=f'0 0 {W} {H}')
 def el(tag,parent=root,**kw):
@@ -58,9 +59,9 @@ for x,s,label in [(65,'R','Running'),(292,'C','Cycling')]:
     txt(x+54,201,f'{label} · {D["sport_miles"][s]:.0f} mi',15)
 rect(519,162,43,43,COL[''],rx=4);circle(540.5,183.5,3,'#A0B0B3')
 txt(573,181,365-active,23,True,INK);txt(573,200,'No run or ride recorded',15)
-rect(1003,174,23,23,COL[''],rx=2);rect(1026,172.275,23,26.45,COL[''],rx=2)
+rect(1003,174,23,23,COL[''],rx=2);rect(1026,172.275,23,26.45,WEEKEND_COL[''],rx=2)
 circle(1014.5,185.5,2,'#A7B6B8');circle(1037.5,185.5,2,'#A7B6B8')
-txt(1060,181,'Weekends',16,True,INK);txt(1060,200,'Sat & Sun · 15% taller',15)
+txt(1060,181,'Weekends',16,True,INK);txt(1060,200,'Sat & Sun · taller and darker',15)
 line(64,224,1536,224)
 # Six rows, five eight-day turns, final row has 55 days; 325 + 40 = 365.
 positions=[]
@@ -81,6 +82,7 @@ assert len(positions)==365
 manifest=[]
 for d,s,pos in zip(days,sports,positions):
     is_weekend=weekend(d); h=38*(1.15 if is_weekend else 1)
+    palette=WEEKEND_COL if is_weekend else COL
     g=el('g',data_date=d.isoformat(),data_weekend=str(is_weekend).lower(),data_height=h,data_activities=s)
     el('title',g).text=f'{d:%A %d %B}: '+(', '.join({'R':'Run','C':'Ride'}[v] for v in s) if s else 'No run or ride recorded')
     marks=s or ' '
@@ -90,7 +92,7 @@ for d,s,pos in zip(days,sports,positions):
         x,y,w=geom
         for j,v in enumerate(marks):
             yc=y-h/2+h*(j+.5)/n
-            rect(x-w/2,y-h/2+h*j/n,w,h/n,COL[v.strip()],g)
+            rect(x-w/2,y-h/2+h*j/n,w,h/n,palette[v.strip()],g)
             if v==' ':circle(x,yc,2.3,'#A7B6B8',g)
             else:icon(g,v,x,yc,0,min(.79,(h/n-2)/24),bool(row%2))
         if d.day==1:
@@ -105,7 +107,7 @@ for d,s,pos in zip(days,sports,positions):
         if rotation>180:rotation-=360
         for j,v in enumerate(marks):
             r0=r-h/2+h*j/n;r1=r0+h/n;rc=(r0+r1)/2
-            sector(g,cx,cy,r0,r1,a,b,COL[v.strip()])
+            sector(g,cx,cy,r0,r1,a,b,palette[v.strip()])
             x=cx+rc*math.cos(mid);y=cy+rc*math.sin(mid)
             if v==' ':circle(x,y,2.3,'#A7B6B8',g)
             else:icon(g,v,x,y,rotation,min(.79,(h/n-2)/24),mirror)
@@ -148,7 +150,10 @@ for g,m,d in zip(groups,manifest,days):
         boxes=[e for e in g if e.tag=='rect']
         assert math.isclose(sum(float(e.get('height')) for e in boxes),h)
     else:
-        assert len([e for e in g if e.tag=='path' and e.get('fill') in COL.values()])==max(1,len(m['activities']))
+        assert len([e for e in g if e.tag=='path' and e.get('fill') in set(COL.values())|set(WEEKEND_COL.values())])==max(1,len(m['activities']))
+    palette=WEEKEND_COL if d.weekday()>=5 else COL
+    tiles=[e for e in g if e.tag in ('rect','path') and e.get('fill') in set(COL.values())|set(WEEKEND_COL.values())]
+    assert [e.get('fill') for e in tiles]==[palette[v.strip()] for v in (m['activities'] or ' ')]
 assert best==5
 out=ROOT/'output';out.mkdir(exist_ok=True)
 svg=out/'my_2026_in_motion.svg'
@@ -157,5 +162,5 @@ cairosvg.svg2png(url=str(svg),write_to=str(out/'my_2026_in_motion.png'),output_w
 with Image.open(out/'my_2026_in_motion.png') as img:
     for width in (390,320):
         img.resize((width,round(width*H/W)),Image.Resampling.LANCZOS).save(out/f'qa_{width}.png')
-(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':43.7,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'daily_geometry':manifest},indent=2))
-print('PASS: 365 unique dates, 104 weekend-only taller blocks, 261 unchanged weekday heights, 122 activity icons, directional rule, totals and streak.')
+(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':43.7,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'daily_geometry':manifest},indent=2))
+print('PASS: 365 unique dates, 104 weekend-only taller and darker blocks, 261 unchanged weekday heights and colours, 122 activity icons, directional rule, totals and streak.')
