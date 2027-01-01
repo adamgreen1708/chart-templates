@@ -19,6 +19,11 @@ assert sum(map(weekend,days))==104
 assert sum(len(s) for d,s in zip(days,sports) if weekend(d))==61
 assert abs(sum(D['monthly_miles'])-sum(D['sport_miles'].values()))<.00001
 assert all(set(s)<={'R','C'} for s in sports)
+for sport in ('R','C'):
+    assert len(D['monthly_sport_miles'][sport])==12
+    assert abs(sum(D['monthly_sport_miles'][sport])-D['sport_miles'][sport])<.00001
+for m in range(12):
+    assert abs(sum(D['monthly_sport_miles'][sport][m] for sport in ('R','C'))-D['monthly_miles'][m])<.00001
 BG='#F1F1EF'; INK='#172B35'; MUTED='#53656C'; LINE='#C9D1D0'
 COL={'R':'#B74250','C':'#167E8B','':'#DCE3E3'}
 WEEKEND_COL={'R':'#91343F','C':'#11636D','':'#B7C5C7'}
@@ -124,7 +129,13 @@ for month in range(1,13):
     circle(x,y-5,18,'none',stroke=INK,stroke_width=1.5)
     txt(x,y,n,18,True,INK,'middle')
     txt(x+29,y-7,calendar.month_name[month],19,True,INK)
-    txt(x+29,y+13,f'{a} active {"day" if a==1 else "days"}  ·  {D["monthly_miles"][month-1]:.0f} mi',15)
+    label=el('text',x=x+29,y=y+13,font_family='DejaVu Sans, sans-serif',font_size=15,fill=MUTED,data_month=month)
+    label.text=f'{a} active {"day" if a==1 else "days"}'
+    for sport,word in [('R','run'),('C','ride')]:
+        amount=D['monthly_sport_miles'][sport][month-1]
+        sep=el('tspan',label,fill=MUTED);sep.text=' · '
+        part=el('tspan',label,fill=WEEKEND_COL[sport],font_weight=700,data_sport=sport)
+        part.text=f'{amount:.0f} mi {word}'
 line(64,1002,1536,1002)
 streak=best=0
 for s in sports:
@@ -156,6 +167,11 @@ for g,m,d in zip(groups,manifest,days):
     palette=WEEKEND_COL if d.weekday()>=5 else COL
     tiles=[e for e in g if e.tag in ('rect','path') and e.get('fill') in set(COL.values())|set(WEEKEND_COL.values())]
     assert [e.get('fill') for e in tiles]==[palette[v.strip()] for v in (m['activities'] or ' ')]
+labels=[e for e in root if e.tag=='text' and 'data-month' in e.attrib]
+assert len(labels)==12
+for month,label in enumerate(labels):
+    spans=[e for e in label if e.get('data-sport')]
+    assert [(e.get('data-sport'),e.get('fill'),e.text) for e in spans]==[(sport,WEEKEND_COL[sport],f'{D["monthly_sport_miles"][sport][month]:.0f} mi {word}') for sport,word in [('R','run'),('C','ride')]]
 assert best==5
 out=ROOT/'output';out.mkdir(exist_ok=True)
 svg=out/'my_2026_in_motion.svg'
@@ -164,5 +180,5 @@ cairosvg.svg2png(url=str(svg),write_to=str(out/'my_2026_in_motion.png'),output_w
 with Image.open(out/'my_2026_in_motion.png') as img:
     for width in (390,320):
         img.resize((width,round(width*H/W)),Image.Resampling.LANCZOS).save(out/f'qa_{width}.png')
-(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'daily_geometry':manifest},indent=2))
-print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals and streak.')
+(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'monthly_sport_miles':D['monthly_sport_miles'],'daily_geometry':manifest},indent=2))
+print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals, streak and 12 colour-coded monthly mileage splits.')
