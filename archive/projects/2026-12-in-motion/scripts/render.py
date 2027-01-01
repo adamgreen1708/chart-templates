@@ -59,9 +59,9 @@ for x,s,label in [(65,'R','Running'),(292,'C','Cycling')]:
     txt(x+54,201,f'{label} · {D["sport_miles"][s]:.0f} mi',15)
 rect(519,162,43,43,COL[''],rx=4);circle(540.5,183.5,3,'#A0B0B3')
 txt(573,181,365-active,23,True,INK);txt(573,200,'No run or ride recorded',15)
-rect(1003,174,23,23,COL[''],rx=2);rect(1026,172.275,23,26.45,WEEKEND_COL[''],rx=2)
+rect(1003,174,23,23,COL[''],rx=2);rect(1026,174,23,23,WEEKEND_COL[''],rx=2)
 circle(1014.5,185.5,2,'#A7B6B8');circle(1037.5,185.5,2,'#A7B6B8')
-txt(1060,181,'Weekends',16,True,INK);txt(1060,200,'Sat & Sun · taller and darker',15)
+txt(1060,181,'Weekends',16,True,INK);txt(1060,200,'Sat & Sun · darker shade',15)
 line(64,224,1536,224)
 # Six rows, five eight-day turns, final row has 55 days; 325 + 40 = 365.
 positions=[]
@@ -81,7 +81,7 @@ for row in range(6):
 assert len(positions)==365
 manifest=[]
 for d,s,pos in zip(days,sports,positions):
-    is_weekend=weekend(d); h=38*(1.15 if is_weekend else 1)
+    is_weekend=weekend(d); h=38
     palette=WEEKEND_COL if is_weekend else COL
     g=el('g',data_date=d.isoformat(),data_weekend=str(is_weekend).lower(),data_height=h,data_activities=s)
     el('title',g).text=f'{d:%A %d %B}: '+(', '.join({'R':'Run','C':'Ride'}[v] for v in s) if s else 'No run or ride recorded')
@@ -138,10 +138,12 @@ txt(1536,1084,'coffeetableviz.com  |  ADAM GREEN  /  2026',13,True,anchor='end')
 groups=[e for e in root if e.tag=='g' and 'data-date' in e.attrib]
 assert len(groups)==365
 assert [e.get('data-date') for e in groups]==[d.isoformat() for d in days]
-assert sum(float(e.get('data-height'))>38 for e in groups)==104
+assert all(float(e.get('data-height'))==38 for e in groups)
+assert sum(e.get('data-weekend')=='true' for e in groups)==104
 for g,m,d in zip(groups,manifest,days):
     h=float(g.get('data-height'))
-    assert math.isclose(h,43.7 if d.weekday()>=5 else 38)
+    assert math.isclose(h,38)
+    assert g.get('data-weekend')==str(d.weekday()>=5).lower()
     glyphs=[e for e in g if e.tag=='g']
     assert ''.join(e.get('data-sport') for e in glyphs)==m['activities']
     if m['kind']=='straight':
@@ -162,5 +164,5 @@ cairosvg.svg2png(url=str(svg),write_to=str(out/'my_2026_in_motion.png'),output_w
 with Image.open(out/'my_2026_in_motion.png') as img:
     for width in (390,320):
         img.resize((width,round(width*H/W)),Image.Resampling.LANCZOS).save(out/f'qa_{width}.png')
-(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':43.7,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'daily_geometry':manifest},indent=2))
-print('PASS: 365 unique dates, 104 weekend-only taller and darker blocks, 261 unchanged weekday heights and colours, 122 activity icons, directional rule, totals and streak.')
+(out/'qa.json').write_text(json.dumps({'days':len(groups),'weekends':104,'weekdays':261,'weekend_height':38,'weekday_height':38,'runs':counts['R'],'rides':counts['C'],'active_days':active,'weekend_activities':61,'weekday_palette':COL,'weekend_palette':WEEKEND_COL,'daily_geometry':manifest},indent=2))
+print('PASS: 365 unique dates, 104 weekend-only darker blocks, all 365 day blocks equal height, 261 unchanged weekday colours, 122 activity icons, directional rule, totals and streak.')
