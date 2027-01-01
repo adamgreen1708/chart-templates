@@ -1,15 +1,113 @@
 {
-  "report_date": "2026-12-30",
-  "visits": 0,
+  "report_date": "2026-12-31",
+  "visits": 12,
   "prior_7d_avg": "2.00",
-  "pct_vs_prior_7d": "-100.0",
-  "top_page_path": "(none)",
-  "top_page_title": "No page visits",
-  "top_page_visits": 0,
-  "top_referrer": "No referrer recorded",
-  "top_referrer_visits": 0,
-  "observation": "A noticeably quieter day than the seven-day baseline.",
-  "generated_at_utc": "2026-12-31T16:22:57+00:00",
-  "top_pages": [],
-  "top_referrers": []
+  "pct_vs_prior_7d": "500.0",
+  "top_page_path": "/2026/06/10/the-story-to-glory-a-22-year-wait",
+  "top_page_title": "The story to glory, A 22 year wait \u00b7 coffeetableviz",
+  "top_page_visits": 1,
+  "top_referrer": "Direct / unknown",
+  "top_referrer_visits": 1,
+  "observation": "A noticeably busier day than the seven-day baseline.",
+  "generated_at_utc": "2027-01-01T16:41:01+00:00",
+  "top_pages": [
+    {
+      "path_id": 140773457,
+      "path": "/2026/06/10/the-story-to-glory-a-22-year-wait",
+      "title": "The story to glory, A 22 year wait \u00b7 coffeetableviz",
+      "display": "The story to glory, A 22 year wait",
+      "count": 1
+    },
+    {
+      "path_id": 140773161,
+      "path": "/2026/04/30/the-uks-hottest-years-are-also-shining-through",
+      "title": "The UK\u2019s hottest years are also shining through \u00b7 coffeetableviz",
+      "display": "The UK\u2019s hottest years are also shining through",
+      "count": 1
+    },
+    {
+      "path_id": 122050668,
+      "path": "/stories/can-you-find-the-four-outsiders",
+      "title": "Can you find the four outsiders? \u00b7 coffeetableviz",
+      "display": "Can you find the four outsiders?",
+      "count": 1
+    },
+    {
+      "path_id": 117597360,
+      "path": "/resources/truchet-tile-studio",
+      "title": "Truchet Tile Studio \u00b7 coffeetableviz",
+      "display": "Truchet Tile Studio",
+      "count": 1
+    },
+    {
+      "path_id": 117589810,
+      "path": "/2026/02/04/truchet-tiles-small-shapes-long-shadows",
+      "title": "Truchet Tiles: Small Shapes, Long Shadows \u00b7 coffeetableviz",
+      "display": "Truchet Tiles: Small Shapes, Long Shadows",
+      "count": 1
+    },
+    {
+      "path_id": 114436775,
+      "path": "/stories/i-spent-hours-on-64-squares-ai-rebuilt-them-in-minutes",
+      "title": "I spent hours building 64 squares. AI rebuilt them in minutes. \u00b7 coffeetableviz",
+      "display": "I spent hours building 64 squares. AI rebuilt them in minutes.",
+      "count": 1
+    },
+    {
+      "path_id": 113344023,
+      "path": "/icons-of-data/ed-hawkins-warming-stripes",
+      "title": "How the world changed colour \u00b7 coffeetableviz",
+      "display": "How the world changed colour",
+      "count": 1
+    },
+    {
+      "path_id": 112281136,
+      "path": "/2026/04/29/the-uks-rapeseed-rollercoaster",
+      "title": "The UK\u2019s rapeseed rollercoaster \u00b7 coffeetableviz",
+      "display": "The UK\u2019s rapeseed rollercoaster",
+      "count": 1
+    },
+    {
+      "path_id": 112219374,
+      "path": "/stories/the-uk-is-getting-older-but-not-all-at-once",
+      "title": "The UK is getting older. But not all at once. \u00b7 coffeetableviz",
+      "display": "The UK is getting older. But not all at once.",
+      "count": 1
+    },
+    {
+      "path_id": 109455079,
+      "path": "/stories/one-invisible-line-23000-miles-of-detours",
+      "title": "One invisible line. 23,000 miles of detours. \u00b7 coffeetableviz",
+      "display": "One invisible line. 23,000 miles of detours.",
+      "count": 1
+    },
+    {
+      "path_id": 109451764,
+      "path": "/",
+      "title": "coffeetableviz",
+      "display": "Home",
+      "count": 1
+    },
+    {
+      "path_id": 109446267,
+      "path": "/archive",
+      "title": "Archive \u00b7 coffeetableviz",
+      "display": "Archive",
+      "count": 1
+    }
+  ],
+  "top_referrers": [
+    {
+      "id": null,
+      "name": "Direct / unknown",
+      "count": 1,
+      "ref_scheme": "o"
+    },
+    {
+      "id": "LinkedIn",
+      "name": "LinkedIn",
+      "count": 1,
+      "ref_scheme": "c"
+    }
+  ]
 }
